@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checksums:
+    name: Checksums and source identities
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+      - name: Source identities
+        run: python3 -I scripts/check_sources.py .
+
+  replay:
+    name: Replay (build, axioms, export, compact regeneration, compare, six kernels, negative controls)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib and its prebuilt cache
+        run: lake exe cache get
+      - name: Replay
+        run: scripts/replay.sh out
+      - name: Negative controls
+        run: scripts/negative-controls.sh out
+      - name: Compress exports
+        if: always()
+        run: xz -T0 -9 out/*.ndjson || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-linux
+          path: out/
+
+  comparator:
+    name: lake comparator --paranoid (bubblewrap sandbox)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bubblewrap and allow unprivileged user namespaces
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --ro-bind / / true
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib and its prebuilt cache
+        run: lake exe cache get
+      - name: lake comparator --paranoid
+        run: scripts/comparator.sh out/comparator-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparator-linux
+          path: out/
+
+  manuscript:
+    name: Build manuscript and certificate (Tectonic)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tectonic 0.17.0
+        run: |
+          curl -sSfL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz | tar xz
+          sudo mv tectonic /usr/local/bin/
+          tectonic --version
+      - name: Build manuscript
+        working-directory: manuscript
+        run: tectonic --bundle https://relay.fullyjustified.net/default_bundle_v33.tar paper.tex
+      - name: Build certificate
+        working-directory: certification
+        run: tectonic --bundle https://relay.fullyjustified.net/default_bundle_v33.tar CERTIFICATION.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: |
+            manuscript/paper.pdf
+            certification/CERTIFICATION.pdf

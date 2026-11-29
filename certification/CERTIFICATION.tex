@@ -827,16 +827,16 @@ defines four jobs on \texttt{ubuntu-\allowbreak{}24.\allowbreak{}04}:
   Tectonic 0.17.0.
 \end{enumerate}
 
-\textbf{No CI result exists.} GitHub refuses a push that adds a file
-under \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}}
-unless the pushing token has the \texttt{workflow} scope, and the token
-used here lacks it. The workflow is therefore stored in
-\texttt{ci/\allowbreak{}}, where GitHub does not run it. To enable it,
-run
-\texttt{gh auth refresh -\allowbreak{}h github.\allowbreak{}com -\allowbreak{}s workflow},
-copy the file to
+\textbf{Activated after the release-candidate tag.} The tag
+\texttt{v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}rc1} was pushed
+with the workflow stored in \texttt{ci/\allowbreak{}}, because the
+pushing token then lacked the \texttt{workflow} scope. After that scope
+was granted, the identical file was copied to
 \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}
-and push. Until then, no sandboxed comparator result exists.
+in a later commit on \texttt{main}. GitHub Actions results, once
+available, will be recorded in
+\texttt{evidence/\allowbreak{}ci/\allowbreak{}} with their run
+identifiers. No CI result is part of this revision.
 
 \section{9. Scope and limitations}\label{scope-and-limitations}
 

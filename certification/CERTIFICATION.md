@@ -305,11 +305,11 @@ fits the site's limit is not known.
    has been built.
 4. `manuscript`: builds the manuscript and this record with Tectonic 0.17.0.
 
-**No CI result exists.** GitHub refuses a push that adds a file under `.github/workflows/`
-unless the pushing token has the `workflow` scope, and the token used here lacks it. The
-workflow is therefore stored in `ci/`, where GitHub does not run it. To enable it, run
-`gh auth refresh -h github.com -s workflow`, copy the file to `.github/workflows/ci.yml` and
-push. Until then, no sandboxed comparator result exists.
+**Activated after the release-candidate tag.** The tag `v1.0.0-rc1` was pushed with the workflow
+stored in `ci/`, because the pushing token then lacked the `workflow` scope. After that scope was
+granted, the identical file was copied to `.github/workflows/ci.yml` in a later commit on `main`.
+GitHub Actions results, once available, will be recorded in `evidence/ci/` with their run
+identifiers. No CI result is part of this revision.
 
 # 9. Scope and limitations
 

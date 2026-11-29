@@ -25,7 +25,7 @@ Both statements use only Mathlib definitions. [`Challenge.lean`](Challenge.lean)
 |---|---|---|
 | Build, axiom audit, Comparator's `compare_statements` and `check_axioms`, six kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default), on the full and the compact solution | Locally, from a fresh clone (`scripts/replay.sh`) | accepted |
 | Negative controls: challenge as its own solution, degree bound weakened to 7, tampered proof term | Locally (`scripts/negative-controls.sh`) | all rejected |
-| `lake comparator --paranoid` in its bubblewrap sandbox | Not run: needs Linux. Stored as an inactive GitHub Actions workflow in [`ci/`](ci/github-actions-ci.yml) | — |
+| `lake comparator --paranoid` in its bubblewrap sandbox | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), activated after the `v1.0.0-rc1` tag | see the Actions tab; not yet recorded |
 | Comparator Live | Not recorded. The full solution exceeds the site's request-size limit; see [`certification/evidence/external/`](certification/evidence/external/README.md) | — |
 
 [`certification/CERTIFICATION.md`](certification/CERTIFICATION.md) ([PDF](certification/CERTIFICATION.pdf)) states the exact scope and limitations. It separates the results reproduced here from those reported externally (none at present) and from earlier runs.
@@ -43,7 +43,7 @@ Both statements use only Mathlib definitions. [`Challenge.lean`](Challenge.lean)
 | `reference/` | `CYCLE_FORESTS.md` (the research note on the proof), `Obstruction.lean` (the original target) and `LeanWebDownload.lean` (the origin of the frozen definitions) |
 | `certification/` | `CERTIFICATION.md`, its LaTeX and PDF, and `evidence/{local,external,historical}` |
 | `scripts/` | `replay.sh`, `negative-controls.sh`, `comparator.sh`, `check_sources.py`, `make_compact.py`, `prune.py`, `CompareLocal.lean`, axiom probes, certificate and checksum tools |
-| `ci/github-actions-ci.yml` | GitHub Actions workflow: checksums, replay, sandboxed `lake comparator --paranoid`, PDFs. Stored inactive; copy it to `.github/workflows/` to enable it |
+| `.github/workflows/ci.yml` | GitHub Actions workflow: checksums, replay, sandboxed `lake comparator --paranoid`, PDFs (identical copy kept in `ci/github-actions-ci.yml`) |
 | `comparator.json` | Comparator configuration: the two theorems and the three standard axioms |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | Pinned dependencies: Lean v4.37.0-rc1, Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and its eight locked dependencies |
 | `SHA256SUMS` | Checksums of every tracked file except itself |
