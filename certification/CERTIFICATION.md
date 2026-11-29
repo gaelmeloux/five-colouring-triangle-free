@@ -183,7 +183,14 @@ identical to those of the release candidate. The scripts differ only in the two 
 §11. The raw logs and the three exports (`xz`-compressed) are in
 `evidence/local/run-A-2026-11-29-fresh-clone/`.
 
-**Run B (release-candidate check).** Pending at this revision. It is recorded in the next revision, together with its logs.
+**Run B (release-candidate check).** `git clone` of commit
+`57043a10b1c2571f8cd356c023d49c8442d45e1b`, the release-candidate content before run B's own logs
+were added, with `MATHLIB_CACHE_DIR` set to an empty directory. All 218 entries of `SHA256SUMS`
+verified and `check_sources.py` passed. `lake exe cache get` downloaded all 9,133 Mathlib cache
+files. `replay.sh` and `negative-controls.sh` then succeeded with the same results as run A. The
+run lasted from 16:49:01 to 16:56:44 UTC (7 min 43 s). The three exports were byte-identical to
+those of run A (`exports.sha256`), so they are not archived twice. The clone had no modified file
+afterwards (`clone-state-after.txt`). Logs: `evidence/local/run-B-2026-11-29-rc-empty-cache/`.
 
 ## 5.1 Comparator's steps, reproduced
 
@@ -284,7 +291,8 @@ fits the site's limit is not known.
   claims (0 failures, with a positive control), and the first local Comparator runs. **It is
   not a human review.**
 * `manuscript/repro/results/`: runs made by the manuscript's author (Codex) with its own
-  driver, `manuscript/repro/comparator/check.zsh`.
+  drivers, `manuscript/repro/verify.py` and `manuscript/repro/comparator/check.zsh`, including
+  a full rebuild from the packaged sources (`package-replay.txt`).
 
 # 8. Continuous integration
 
@@ -366,6 +374,7 @@ To reproduce without any local cache, set `MATHLIB_CACHE_DIR` to an empty direct
 | Mathlib | `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
 | This repository, run A0 | `010435344faf03ec4cb54232772835717d21e976` |
 | This repository, run A | `e445603f54b7377a25ef3b7f651df779f351af97` |
+| This repository, run B | `57043a10b1c2571f8cd356c023d49c8442d45e1b` |
 | This repository, release candidate | tag `v1.0.0-rc1` |
 
 Between run A's commit and the release candidate, the Lean sources, `Challenge.lean`,
@@ -375,6 +384,13 @@ lake-manifest.json lean-toolchain` is empty). The scripts changed in two ways. A
 bytecode file committed by mistake (`scripts/__pycache__/prune.cpython-313.pyc`) was removed and
 `__pycache__/` ignored. `scripts/make_compact.py` no longer writes bytecode. The other changes add this record, the README, the
 citation metadata, the module map and the evidence.
+
+The release candidate differs from run B's commit only by run B's logs, the fingerprint of §12,
+the updates of this record and its PDF, and a newer snapshot of the manuscript's own files.
+That snapshot updated `manuscript/README.md` and added `manuscript/SHA256SUMS` (57 entries, all
+verified in this repository) and `manuscript/repro/results/package-replay.txt`. Those files were
+written by the manuscript's author after run B's commit was cloned. No Lean source, script or
+configuration differs.
 
 `SHA256SUMS` at the repository root lists every tracked file except itself.
 
@@ -389,4 +405,9 @@ the same day. No certificate, log or result has been written by hand or edited. 
 
 The original research folders were only read. An aggregate SHA-256 over their files was taken
 before and after the preparation of this repository (`evidence/local/reed-fingerprint.json`).
-The comparison after the preparation is recorded in the next revision.
+The two other folders read, `Five-Colouring — Girth ≥ 5` and the git repository
+`verification/`, are identical before and after. The folder `Five-Colouring — Girth ≥ 4` differs
+only by writes made at 16:32 UTC by another process working on the manuscript, not by this
+preparation. That process added `five-colouring-manuscript.zip`, `manuscript/SHA256SUMS` and
+`manuscript/repro/results/package-replay.txt`, and modified `manuscript/README.md`. Excluding
+those three files and restoring the earlier `README.md` reproduces the earlier aggregate exactly.

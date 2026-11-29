@@ -1,0 +1,67 @@
+1. Solution.lean vs Playground/TriangleFreeSix_Playground.lean
+  ok    byte-identical (sha256 8f2bf13df9f57d353ce29c772ebe9e9947576e48479e0075acf8f65f4db7150a)
+2. Formalization modules vs the original kernel report
+  ok    Formalization/R142.lean: = manuscript/repro/src, sha256 2bedcade34dbc4c4… recorded in orbit-kernel.json
+  ok    Formalization/CompetingClosures.lean: = manuscript/repro/src, sha256 304237898bac938f… recorded in orbit-kernel.json
+  ok    Formalization/OneSide.lean: = manuscript/repro/src, sha256 6ca488cd49c7cfff… recorded in orbit-kernel.json
+  ok    Formalization/OrbitRank.lean: = manuscript/repro/src, sha256 4333577855facbc6… recorded in orbit-kernel.json
+  ok    Formalization/SmallHoles.lean: = manuscript/repro/src, sha256 fa4d256505ff7432… recorded in orbit-kernel.json
+  ok    Formalization/ForestReduction.lean: = manuscript/repro/src, sha256 e9ebb562d93c9f2b… recorded in orbit-kernel.json
+  ok    Formalization/ForestHigh.lean: = manuscript/repro/src, sha256 5fd0044f57ad8a4b… recorded in orbit-kernel.json
+  ok    Formalization/ForestColour.lean: = manuscript/repro/src, sha256 0b92b91092f0ac2e… recorded in orbit-kernel.json
+  ok    Formalization/ForestPlacement.lean: = manuscript/repro/src, sha256 b7ef277e1c74fd31… recorded in orbit-kernel.json
+  ok    Formalization/TertiaryOpt.lean: = manuscript/repro/src, sha256 593c04f5e74c6b75… recorded in orbit-kernel.json
+  ok    Formalization/ForestSites.lean: = manuscript/repro/src, sha256 d678e3a1136a06a1… recorded in orbit-kernel.json
+  ok    Formalization/ForestCovers.lean: = manuscript/repro/src, sha256 d4f18c743f5c97d2… recorded in orbit-kernel.json
+  ok    Formalization/ForestCost.lean: = manuscript/repro/src, sha256 3cc5a5b5fc5d10a3… recorded in orbit-kernel.json
+  ok    Formalization/BranchExchange.lean: = manuscript/repro/src, sha256 d86da6f423f944bc… recorded in orbit-kernel.json
+  ok    Formalization/DominationCount.lean: = manuscript/repro/src, sha256 9a8c6e148f8de6e6… recorded in orbit-kernel.json
+  ok    Formalization/TransversalCriterion.lean: = manuscript/repro/src, sha256 00f26a39d89ddad8… recorded in orbit-kernel.json
+  ok    Formalization/TertiaryColour.lean: = manuscript/repro/src, sha256 8b58b09d7a91d7b8… recorded in orbit-kernel.json
+  ok    Formalization/TertiaryReduction.lean: = manuscript/repro/src, sha256 32ef5237b02e1973… recorded in orbit-kernel.json
+  ok    Formalization/TriangleFreeSix.lean: = manuscript/repro/src, sha256 f49fd83ee4adf10c… recorded in orbit-kernel.json
+  ok    Formalization/MathlibStatement.lean: = manuscript/repro/src, sha256 35b536c0bad766e6… recorded in orbit-kernel.json
+3. Playground = modules concatenated (code only)
+  ok    Playground ends with the three #print axioms commands
+  ok    Playground code = import Mathlib + 20 modules (4729 code lines)
+4. Challenge.lean
+  ok    imports only Mathlib (['Mathlib'])
+  ok    declares exactly two theorems and nothing else (['theorem', 'theorem'])
+  ok    exactly two `sorry` outside comments
+  ok    mathlib_triangleFree_maxDegreeSix_fiveColorable: statement identical to MathlibStatement.lean
+  ok    mathlib_triangleFree_maxDegreeSix_fiveColorable: proof is `sorry`
+  ok    mathlib_triangleFree_maxDegreeSix_chromaticNumber_le: statement identical to MathlibStatement.lean
+  ok    mathlib_triangleFree_maxDegreeSix_chromaticNumber_le: proof is `sorry`
+5. frozen definitions and the original target
+  ok    ReedResearch.NoTriangle: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.NoFourCycle: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.neighborsIn: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.deg: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.ColorableOn: R142.lean = reference/LeanWebDownload.lean
+  ok    reference/Obstruction.lean has the recorded sha256 cfca53e0…
+  ok    ClosureResearch.triangleFreeFiveGoal states Transition.TriangleFreeFiveGoal (up to bound-variable names)
+6. forbidden tokens outside comments
+  ok    Solution.lean: none
+  ok    Playground/TriangleFreeSix_Compact.lean: none
+  ok    Formalization/R142.lean: none
+  ok    Formalization/CompetingClosures.lean: none
+  ok    Formalization/OneSide.lean: none
+  ok    Formalization/OrbitRank.lean: none
+  ok    Formalization/SmallHoles.lean: none
+  ok    Formalization/ForestReduction.lean: none
+  ok    Formalization/ForestHigh.lean: none
+  ok    Formalization/ForestColour.lean: none
+  ok    Formalization/ForestPlacement.lean: none
+  ok    Formalization/TertiaryOpt.lean: none
+  ok    Formalization/ForestSites.lean: none
+  ok    Formalization/ForestCovers.lean: none
+  ok    Formalization/ForestCost.lean: none
+  ok    Formalization/BranchExchange.lean: none
+  ok    Formalization/DominationCount.lean: none
+  ok    Formalization/TransversalCriterion.lean: none
+  ok    Formalization/TertiaryColour.lean: none
+  ok    Formalization/TertiaryReduction.lean: none
+  ok    Formalization/TriangleFreeSix.lean: none
+  ok    Formalization/MathlibStatement.lean: none
+
+all source checks passed

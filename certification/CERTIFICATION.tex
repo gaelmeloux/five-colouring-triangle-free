@@ -495,8 +495,22 @@ in the two changes listed in §11. The raw logs and the three exports
 (\texttt{xz}-compressed) are in
 \texttt{evidence/\allowbreak{}local/\allowbreak{}run-\allowbreak{}A-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29-\allowbreak{}fresh-\allowbreak{}clone/\allowbreak{}}.
 
-\textbf{Run B (release-candidate check).} Pending at this revision. It
-is recorded in the next revision, together with its logs.
+\textbf{Run B (release-candidate check).} \texttt{git clone} of commit
+\texttt{57043a10\allowbreak{}b1c2571f\allowbreak{}8cd356c0\allowbreak{}23d49c84\allowbreak{}42d45e1b\allowbreak{}},
+the release-candidate content before run B\textquotesingle s own logs
+were added, with \texttt{MATHLIB\_\allowbreak{}CACHE\_\allowbreak{}DIR}
+set to an empty directory. All 218 entries of \texttt{SHA256SUMS}
+verified and \texttt{check\_\allowbreak{}sources.\allowbreak{}py}
+passed. \texttt{lake exe cache get} downloaded all 9,133 Mathlib cache
+files. \texttt{replay.\allowbreak{}sh} and
+\texttt{negative-\allowbreak{}controls.\allowbreak{}sh} then succeeded
+with the same results as run A. The run lasted from 16:49:01 to 16:56:44
+UTC (7 min 43 s). The three exports were byte-identical to those of run
+A (\texttt{exports.\allowbreak{}sha256}), so they are not archived
+twice. The clone had no modified file afterwards
+(\texttt{clone-\allowbreak{}state-\allowbreak{}after.\allowbreak{}txt}).
+Logs:
+\texttt{evidence/\allowbreak{}local/\allowbreak{}run-\allowbreak{}B-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29-\allowbreak{}rc-\allowbreak{}empty-\allowbreak{}cache/\allowbreak{}}.
 
 \subsection{5.1 Comparator\textquotesingle s steps,
 reproduced}\label{comparators-steps-reproduced}
@@ -779,8 +793,12 @@ on 29 November 2026 before this repository existed.
 \item
   \texttt{manuscript/\allowbreak{}repro/\allowbreak{}results/\allowbreak{}}:
   runs made by the manuscript\textquotesingle s author (Codex) with its
-  own driver,
-  \texttt{manuscript/\allowbreak{}repro/\allowbreak{}comparator/\allowbreak{}check.\allowbreak{}zsh}.
+  own drivers,
+  \texttt{manuscript/\allowbreak{}repro/\allowbreak{}verify.\allowbreak{}py}
+  and
+  \texttt{manuscript/\allowbreak{}repro/\allowbreak{}comparator/\allowbreak{}check.\allowbreak{}zsh},
+  including a full rebuild from the packaged sources
+  (\texttt{package-\allowbreak{}replay.\allowbreak{}txt}).
 \end{itemize}
 
 \section{8. Continuous integration}\label{continuous-integration}
@@ -943,6 +961,8 @@ This repository, run A0 &
 \texttt{01043534\allowbreak{}4faf03ec\allowbreak{}4cb54232\allowbreak{}77283571\allowbreak{}7d21e976\allowbreak{}} \\
 This repository, run A &
 \texttt{e445603f\allowbreak{}54b7377a\allowbreak{}25ef3b7f\allowbreak{}651df779\allowbreak{}f351af97\allowbreak{}} \\
+This repository, run B &
+\texttt{57043a10\allowbreak{}b1c2571f\allowbreak{}8cd356c0\allowbreak{}23d49c84\allowbreak{}42d45e1b\allowbreak{}} \\
 This repository, release candidate & tag
 \texttt{v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}rc1} \\
 \end{longtable}
@@ -964,6 +984,18 @@ ignored.
 no longer writes bytecode. The other changes add this record, the
 README, the citation metadata, the module map and the evidence.
 
+The release candidate differs from run B\textquotesingle s commit only
+by run B\textquotesingle s logs, the fingerprint of §12, the updates of
+this record and its PDF, and a newer snapshot of the
+manuscript\textquotesingle s own files. That snapshot updated
+\texttt{manuscript/\allowbreak{}README.\allowbreak{}md} and added
+\texttt{manuscript/\allowbreak{}SHA256SUMS} (57 entries, all verified in
+this repository) and
+\texttt{manuscript/\allowbreak{}repro/\allowbreak{}results/\allowbreak{}package-\allowbreak{}replay.\allowbreak{}txt}.
+Those files were written by the manuscript\textquotesingle s author
+after run B\textquotesingle s commit was cloned. No Lean source, script
+or configuration differs.
+
 \texttt{SHA256SUMS} at the repository root lists every tracked file
 except itself.
 
@@ -983,6 +1015,18 @@ The original research folders were only read. An aggregate SHA-256 over
 their files was taken before and after the preparation of this
 repository
 (\texttt{evidence/\allowbreak{}local/\allowbreak{}reed-\allowbreak{}fingerprint.\allowbreak{}json}).
-The comparison after the preparation is recorded in the next revision.
+The two other folders read,
+\texttt{Five-\allowbreak{}Colouring — Girth ≥ 5} and the git repository
+\texttt{verification/\allowbreak{}}, are identical before and after. The
+folder \texttt{Five-\allowbreak{}Colouring — Girth ≥ 4} differs only by
+writes made at 16:32 UTC by another process working on the manuscript,
+not by this preparation. That process added
+\texttt{five-\allowbreak{}colouring-\allowbreak{}manuscript.\allowbreak{}zip},
+\texttt{manuscript/\allowbreak{}SHA256SUMS} and
+\texttt{manuscript/\allowbreak{}repro/\allowbreak{}results/\allowbreak{}package-\allowbreak{}replay.\allowbreak{}txt},
+and modified \texttt{manuscript/\allowbreak{}README.\allowbreak{}md}.
+Excluding those three files and restoring the earlier
+\texttt{README.\allowbreak{}md} reproduces the earlier aggregate
+exactly.
 
 \end{document}

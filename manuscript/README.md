@@ -45,7 +45,9 @@ zsh repro/comparator/check.zsh "$BIN" mathlib
 zsh repro/comparator/check.zsh "$BIN" mathlib --degree-seven-control
 ```
 
-The packaged driver was run locally on both inputs. [Fresh positive run](repro/results/package-comparator-positive.txt) · [Fresh negative control](repro/results/package-comparator-control.txt) · [Verbose Nanoda diagnostic](repro/results/comparator-nanoda-diagnostic.txt)
+A fresh full rebuild from the packaged sources reproduced every per-module Nanoda count and the combined-bundle result. [Full package replay](repro/results/package-replay.txt)
+
+The packaged comparator driver was run locally on both inputs. [Fresh positive run](repro/results/package-comparator-positive.txt) · [Fresh negative control](repro/results/package-comparator-control.txt) · [Verbose Nanoda diagnostic](repro/results/comparator-nanoda-diagnostic.txt)
 
 The positive run must exit 0. The control must exit 1 specifically with a challenge/solution statement mismatch. These are local checks. There is no public comparator or peer-review attestation. The tooling and pinned library are external prerequisites; the package contains every project Lean source required for the theorem.
 

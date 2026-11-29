@@ -1,0 +1,2 @@
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: rejected: type mismatch in theorem [at theorem mathlib_triangleFree_maxDegreeSix_fiveColorable, fold position 7205] (--verified) t=0.248s

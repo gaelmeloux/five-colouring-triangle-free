@@ -1,0 +1,5 @@
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
+con-leche: stats: check pool: 0.198s wall, 10 workers, 7206 records, busy 1.909s (96.1%); tail 0.010s after the last start, 10 busy then, 0.031s worker-time in it (30.5%)
+con-leche: stats: slowest checks: 0.035s theorem _private.Solution.0.ClosureResearch.searchDomination._unary (#6715); 0.026s theorem ClosureResearch.forestReduction._proof_1_9 (#6582); 0.021s def Nat.mod (#568); 0.019s theorem ReedR000.two_regular_erase_connected._proof_1_4 (#6462); 0.018s theorem List.perm_inv_core (#178)
+con-leche: invalid: type mismatch in theorem mathlib_triangleFree_maxDegreeSix_fiveColorable [at theorem mathlib_triangleFree_maxDegreeSix_fiveColorable, fold position 7205] (--verified) t=0.2s

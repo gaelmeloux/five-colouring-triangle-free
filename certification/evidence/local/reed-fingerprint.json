@@ -1,0 +1,44 @@
+{
+ "method": "SHA-256 of '<sha256> <relative path>' lines over all files, sorted; skips .venv, .cache, .pytest_cache, .local, .lake, __pycache__, .git and .DS_Store. For verification/ (a git repository): tracked and non-ignored untracked files, plus the SHA-256 of `git status --porcelain=v1 -z` and HEAD.",
+ "root": "/Users/gaelmeloux/Documents/Reed",
+ "before": {
+  "time_utc": "2026-11-29T16:15Z (approx., before the repository was created)",
+  "Five-Colouring — Girth ≥ 4": {
+   "aggregate": "5ceaea0980d850ad14d4ad37803572d0eae558af6ddb2da1ab94d592068da7b0",
+   "files": 171
+  },
+  "Five-Colouring — Girth ≥ 5": {
+   "aggregate": "363754d34aaa8e51ed80aaa3db7490cd7e6ab3427cfd32bea9046475c09e5c1e",
+   "files": 156
+  },
+  "verification (git)": {
+   "aggregate": "f28b95081c055d494a5b440ea40ef1992c4387edb8a93bec202194ee551da3c5",
+   "files": 840,
+   "status_sha256": "a13be6c8b5b5acecf7703a5d52f5b9cc11914ee82822568ce02531f5cc7586f4",
+   "head": "52b926ca24ffec9eb2cdbf0ac9c337755d5a3d0e"
+  }
+ },
+ "after": {
+  "time_utc": "2026-11-29T16:58Z (approx., after runs A0, A and B)",
+  "Five-Colouring — Girth ≥ 4": {
+   "aggregate": "36e4485e07ba61b30b539ad7f6139b5b13dd6edb87060e7cabb37ca4f938d7d1",
+   "files": 174
+  },
+  "Five-Colouring — Girth ≥ 5": {
+   "aggregate": "363754d34aaa8e51ed80aaa3db7490cd7e6ab3427cfd32bea9046475c09e5c1e",
+   "files": 156
+  },
+  "verification (git)": {
+   "aggregate": "f28b95081c055d494a5b440ea40ef1992c4387edb8a93bec202194ee551da3c5",
+   "files": 840,
+   "status_sha256": "a13be6c8b5b5acecf7703a5d52f5b9cc11914ee82822568ce02531f5cc7586f4",
+   "head": "52b926ca24ffec9eb2cdbf0ac9c337755d5a3d0e"
+  }
+ },
+ "identical": false,
+ "reconciliation": {
+  "Five-Colouring — Girth ≥ 4": "Differs only by writes made at 17:32 local time (16:32 UTC) by another process working on the manuscript, not by this preparation: new files five-colouring-manuscript.zip, manuscript/SHA256SUMS and manuscript/repro/results/package-replay.txt, and a modified manuscript/README.md. Recomputing the aggregate over the current folder with those three files excluded and README.md replaced by its earlier content (identical to the copy taken into this repository before the change) gives exactly the 'before' aggregate 5ceaea09…7b0 over 171 files.",
+  "Five-Colouring — Girth ≥ 5": "identical",
+  "verification (git)": "identical (same tracked-file aggregate, same git status digest, same HEAD)"
+ }
+}
