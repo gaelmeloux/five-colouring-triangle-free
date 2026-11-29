@@ -1,0 +1,25 @@
+== A. Challenge as its own solution
+challenge constants: 3791
+solution constants:  3791
+compare_statements: success
+check_axioms: FAILURE: Illegal axiom detected: 'sorryAx'
+A: rejected as expected
+== B. Challenge with degree ≤ 7
+21c21
+<     (htri : G.CliqueFree 3) (hdeg : ∀ v, G.degree v ≤ 6) : G.Colorable 5 := by
+---
+>     (htri : G.CliqueFree 3) (hdeg : ∀ v, G.degree v ≤ 7) : G.Colorable 5 := by
+challenge constants: 3791
+solution constants:  8783
+compare_statements: FAILURE: Challenge and solution theorem statement do not match: 'mathlib_triangleFree_maxDegreeSix_fiveColorable'
+B: rejected as expected
+== C. tampered proof term
+value of mathlib_triangleFree_maxDegreeSix_fiveColorable replaced by the proof of _private.Init.Prelude.0.noConfusion_of_Nat.aux
+  Lean paranoid  exit 1    
+scripts/negative-controls.sh: line 78: 57337 Abort trap: 6           env -i HOME="$HOME" PATH="$BIN:/usr/bin:/bin" LEAN_ABORT_ON_PANIC=1 "$@" > "$N/C_$slug.out" 2> "$N/C_$slug.err"
+  lean4lean      exit 134  PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1376:4: invalid
+  nanoda         exit 101   thread 'thread_0' (974779) panicked at src/tc.rs:985:71: assertion failed: self.def_eq(u, v) note: 
+  con-leche      exit 1    con-leche: invalid: type mismatch in theorem mathlib_triangleFree_maxDegreeSix_fiveColorable [at the
+  con-ron        exit 1    con-ron: rejected: type mismatch in theorem [at theorem mathlib_triangleFree_maxDegreeSix_fiveColora
+  Lean default   exit 1    
+all negative controls rejected as expected

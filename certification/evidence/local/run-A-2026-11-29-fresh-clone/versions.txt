@@ -1,0 +1,20 @@
+lean-toolchain: leanprover/lean4:v4.37.0-rc1
+lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+lean githash:   0b77e12952ad39077d80d8bd6b66d601f225c321
+lake --version: Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+uname:          Darwin 27.2.0 arm64
+
+sha256 of the checker binaries (/Users/gaelmeloux/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin):
+c7da4c1b7adf0834e19aff92bf06da80172405a93f54964b4abbe820366a96de  lean
+a623e36bff59ad0b3df78fbce7bb282176e91fd0d6df6de75b8dd4b83caf9d3c  lake
+748692e11022c0d73fc0d206631b47520efae6de8cd883c4f4f3ce86b592cd17  leanexport
+126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00  leanchecker
+7e0f8d1ac8cf1f7afc4ba4aac995d3a4ee1dc4d3bc5652ee935c9f5d1672b53a  leanchecker-paranoid
+5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea  lean4lean
+f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778  nanoda_bin
+b45954719eb53f78de8d475f69fda7a26e1fd183e517190302c631f0ff7c91b2  con-leche
+4208f2d49ee6dffabb2d4cc7fd90814ca14b7fda0a35e5c4710f717b511924fa  con-ron
+
+self-reported versions:
+  leanexport: {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
+  nanoda_bin: nanoda_bin 0.4.31

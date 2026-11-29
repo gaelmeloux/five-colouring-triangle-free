@@ -1,0 +1,988 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmonofont[Scale=0.82,BoldFont=DejaVuSansMono-Bold.ttf,ItalicFont=DejaVuSansMono-Oblique.ttf]{DejaVuSansMono.ttf}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{fvextra}\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}\renewcommand{\arraystretch}{1.15}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Certification and reproducibility record},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Certification and reproducibility record}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Five-colouring triangle-free graphs of maximum degree at most
+six. Repository five-colouring-triangle-free, release candidate
+v1.0.0-rc1}
+\author{}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\section{1. Verdict}\label{verdict}
+
+The Lean theorems
+\texttt{mathlib\_\allowbreak{}triangleFree\_\allowbreak{}maxDegreeSix\_\allowbreak{}fiveColorable}
+and
+\texttt{mathlib\_\allowbreak{}triangleFree\_\allowbreak{}maxDegreeSix\_\allowbreak{}chromaticNumber\_\allowbreak{}le}
+prove, for every finite simple graph, that the absence of triangles and
+maximum degree at most six imply 5-colourability. Both are stated with
+Mathlib\textquotesingle s own definitions only. Their statements are
+identical to those of the Comparator challenge
+\texttt{Challenge.\allowbreak{}lean}, which defines nothing. They depend
+only on \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and
+\texttt{Quot.\allowbreak{}sound}, and six kernels accept them.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Where
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Build, axioms, statement comparison, six kernels, negative controls, on
+the full and the compact solution & \textbf{Independently reproduced.}
+Run for this record from fresh clones, on the machine described in §4 &
+§5, \texttt{evidence/\allowbreak{}local/\allowbreak{}} \\
+Comparator Live (\texttt{lake comparator} in its sandbox, hosted) &
+\textbf{None reported.} The full solution exceeds the
+site\textquotesingle s request-size limit. No result exists for the
+compact one & §6,
+\texttt{evidence/\allowbreak{}external/\allowbreak{}} \\
+Earlier replays of the same proof (33-module project replay, independent
+audit) & \textbf{Historical.} Earlier runs, archived, not re-executed
+for this record & §7,
+\texttt{evidence/\allowbreak{}historical/\allowbreak{}} \\
+\texttt{lake comparator -\allowbreak{}-\allowbreak{}paranoid} sandboxed
+by bubblewrap on GitHub Actions & \textbf{Not run.} The workflow is
+stored inactive in
+\texttt{ci/\allowbreak{}github-\allowbreak{}actions-\allowbreak{}ci.\allowbreak{}yml}
+& §8 \\
+\end{longtable}
+}
+
+This record certifies a formal statement. It does not certify the
+manuscript\textquotesingle s prose, any claim of priority or novelty, or
+that the formal statement captures the informal theorem. §2 and §9
+discuss that last question.
+
+\section{2. The theorem}\label{the-theorem}
+
+\subsection{2.1 Formal statement}\label{formal-statement}
+
+From \texttt{Challenge.\allowbreak{}lean}, where both proofs are
+\texttt{sorry}. The statements are identical in
+\texttt{Solution.\allowbreak{}lean},
+\texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Compact.\allowbreak{}lean}
+and
+\texttt{Formalization/\allowbreak{}MathlibStatement.\allowbreak{}lean},
+as
+\texttt{scripts/\allowbreak{}check\_\allowbreak{}sources.\allowbreak{}py}
+and Comparator\textquotesingle s comparison check:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{import Mathlib}
+
+\NormalTok{theorem mathlib\_triangleFree\_maxDegreeSix\_fiveColorable}
+\NormalTok{    \{V : Type\} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]}
+\NormalTok{    (htri : G.CliqueFree 3) (hdeg : ∀ v, G.degree v ≤ 6) : G.Colorable 5}
+
+\NormalTok{theorem mathlib\_triangleFree\_maxDegreeSix\_chromaticNumber\_le}
+\NormalTok{    \{V : Type\} [Fintype V] (G : SimpleGraph V)}
+\NormalTok{    (htri : G.CliqueFree 3) (hdeg : ∀ v, (open Classical in G.degree v) ≤ 6) :}
+\NormalTok{    G.chromaticNumber ≤ 5}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2.2 Reading}\label{reading}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{SimpleGraph V} is a loopless undirected graph on the vertex
+  type \texttt{V}. \texttt{[Fintype V]} makes \texttt{V} finite. Nothing
+  else is assumed: the graph may be empty, disconnected or contain
+  four-cycles.
+\item
+  \texttt{G.\allowbreak{}CliqueFree 3} says that no three vertices are
+  pairwise adjacent, that is, \texttt{G} has no triangle.
+\item
+  \texttt{G.\allowbreak{}degree v} is the number of neighbours of
+  \texttt{v}. The hypothesis bounds it at every vertex. In the second
+  theorem the degree is computed with classical decidability, so the
+  statement applies to every finite simple graph.
+\item
+  \texttt{G.\allowbreak{}Colorable 5} says that a map \texttt{V → Fin 5}
+  exists that gives adjacent vertices different values.
+  \texttt{G.\allowbreak{}chromaticNumber ≤ 5} is the same property for
+  Mathlib\textquotesingle s chromatic number in \texttt{ℕ∞}.
+\end{itemize}
+
+\subsection{2.3 The project\textquotesingle s original
+target}\label{the-projects-original-target}
+
+The development also proves
+\texttt{ClosureResearch.\allowbreak{}triangleFreeFiveGoal}, whose
+statement is the original project target
+\texttt{Transition.\allowbreak{}TriangleFreeFiveGoal}
+(\texttt{reference/\allowbreak{}Obstruction.\allowbreak{}lean}, SHA-256
+\texttt{cfca53e0…}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{def TriangleFreeFiveGoal : Prop :=}
+\NormalTok{  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),}
+\NormalTok{    ReedResearch.NoTriangle G → (∀ v, ReedResearch.deg G v ≤ 6) →}
+\NormalTok{      ReedResearch.ColorableOn G univ 5}
+\end{Highlighting}
+\end{Shaded}
+
+Its definitions \texttt{NoTriangle}, \texttt{neighborsIn}, \texttt{deg}
+and \texttt{ColorableOn} are the frozen definitions of
+\texttt{reference/\allowbreak{}LeanWebDownload.\allowbreak{}lean}.
+\texttt{check\_\allowbreak{}sources.\allowbreak{}py} checks textual
+identity, and
+\texttt{scripts/\allowbreak{}axioms/\allowbreak{}TargetMatch.\allowbreak{}lean}
+restates the target and has it accepted by Lean. The Mathlib theorems of
+§2.1 are derived from it by a short bridge in
+\texttt{MathlibStatement.\allowbreak{}lean}. The Comparator challenge
+uses the Mathlib statements, so a reader need not trust any project
+definition.
+
+\subsection{2.4 Provenance of the
+statement}\label{provenance-of-the-statement}
+
+The theorem answers the question asked by A. King (2010) and listed as
+Problem 3 of the REGS 2011 problems: does every triangle-free graph of
+maximum degree at most six have a proper 5-colouring? This is the case
+\(\omega = 2\), \(\Delta = 6\) of Reed\textquotesingle s conjecture. The
+literature status is discussed in
+\texttt{manuscript/\allowbreak{}LITERATURE.\allowbreak{}md}, not in this
+record.
+
+\section{3. Certified artefacts}\label{certified-artefacts}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lines
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SHA-256
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Challenge.\allowbreak{}lean} & 29 &
+\texttt{7afb5529\allowbreak{}e58e246d\allowbreak{}e98b115b\allowbreak{}4b0d6232\allowbreak{}8ebf45d5\allowbreak{}81f9e36c\allowbreak{}3275760a\allowbreak{}069dc2e6\allowbreak{}} \\
+\texttt{Solution.\allowbreak{}lean} =
+\texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Playground.\allowbreak{}lean}
+& 5553 &
+\texttt{8f2bf13d\allowbreak{}f9f57d35\allowbreak{}3ce29c77\allowbreak{}2ebe9e99\allowbreak{}47576e48\allowbreak{}479e0075\allowbreak{}acf8f65f\allowbreak{}4db7150a\allowbreak{}} \\
+\texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Compact.\allowbreak{}lean}
+& 2673 &
+\texttt{afed2dc6\allowbreak{}0c4f47e5\allowbreak{}857e3892\allowbreak{}559a4733\allowbreak{}58d22fef\allowbreak{}060ede4f\allowbreak{}b8d454fe\allowbreak{}34d95960\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}R142.\allowbreak{}lean} & 1919 &
+\texttt{2bedcade\allowbreak{}34dbc4c4\allowbreak{}107beb88\allowbreak{}6e7405d5\allowbreak{}71f0d2c5\allowbreak{}f2917dad\allowbreak{}d31d8f62\allowbreak{}000dc5ec\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}CompetingClosures.\allowbreak{}lean}
+& 217 &
+\texttt{30423789\allowbreak{}8bac938f\allowbreak{}cabe6a1e\allowbreak{}0447f028\allowbreak{}774a6958\allowbreak{}8ec1079c\allowbreak{}a1b4cae3\allowbreak{}cb9e51b6\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}OneSide.\allowbreak{}lean} & 357 &
+\texttt{6ca488cd\allowbreak{}49c7cfff\allowbreak{}e38fea03\allowbreak{}7cce6d1a\allowbreak{}956eb487\allowbreak{}b03c7d43\allowbreak{}b1291fde\allowbreak{}8efb17de\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}OrbitRank.\allowbreak{}lean} & 172 &
+\texttt{43335778\allowbreak{}55facbc6\allowbreak{}a525f854\allowbreak{}5aef6c7e\allowbreak{}304cfec1\allowbreak{}ea17c20d\allowbreak{}346b9b4e\allowbreak{}cc1b0668\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}SmallHoles.\allowbreak{}lean} & 628 &
+\texttt{fa4d2565\allowbreak{}05ff7432\allowbreak{}8b00e055\allowbreak{}9b93e995\allowbreak{}7b234f3b\allowbreak{}01ff78a3\allowbreak{}3fb0c6b7\allowbreak{}084b75f0\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestReduction.\allowbreak{}lean} &
+332 &
+\texttt{e9ebb562\allowbreak{}d93c9f2b\allowbreak{}9b792269\allowbreak{}c05674da\allowbreak{}98c9c3c3\allowbreak{}763fcbe6\allowbreak{}6866f9e0\allowbreak{}50229139\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestHigh.\allowbreak{}lean} & 72 &
+\texttt{5fd0044f\allowbreak{}57ad8a4b\allowbreak{}2639a72b\allowbreak{}78a8b125\allowbreak{}56c97030\allowbreak{}34820146\allowbreak{}e054418a\allowbreak{}42c5076b\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestColour.\allowbreak{}lean} & 299
+&
+\texttt{0b92b910\allowbreak{}92f0ac2e\allowbreak{}cbdb737b\allowbreak{}857d81f2\allowbreak{}e7244785\allowbreak{}31beb643\allowbreak{}02ef4f2f\allowbreak{}35053794\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestPlacement.\allowbreak{}lean} &
+136 &
+\texttt{b7ef277e\allowbreak{}1c74fd31\allowbreak{}404eedc6\allowbreak{}ae41608a\allowbreak{}21084690\allowbreak{}81aad513\allowbreak{}36e66daa\allowbreak{}e347bacd\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}TertiaryOpt.\allowbreak{}lean} & 105
+&
+\texttt{593c04f5\allowbreak{}e74c6b75\allowbreak{}2eec5b06\allowbreak{}2b4d43ca\allowbreak{}d72404b3\allowbreak{}9ff3480d\allowbreak{}a2fd551a\allowbreak{}4be7dbcd\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestSites.\allowbreak{}lean} & 39 &
+\texttt{d678e3a1\allowbreak{}136a06a1\allowbreak{}6a3c6bb2\allowbreak{}4bf875fe\allowbreak{}9de553b0\allowbreak{}31ff9db6\allowbreak{}b1b9af68\allowbreak{}eee9f909\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestCovers.\allowbreak{}lean} & 146
+&
+\texttt{d4f18c74\allowbreak{}3f5c97d2\allowbreak{}89885742\allowbreak{}af9867a8\allowbreak{}8d8caf3f\allowbreak{}8caacb80\allowbreak{}a7cf0ce2\allowbreak{}c1f273e6\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}ForestCost.\allowbreak{}lean} & 169 &
+\texttt{3cc5a5b5\allowbreak{}fc5d10a3\allowbreak{}edb57665\allowbreak{}a367d41b\allowbreak{}cf9c2a62\allowbreak{}edac3c83\allowbreak{}e8192cd2\allowbreak{}954d89a4\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}BranchExchange.\allowbreak{}lean} &
+146 &
+\texttt{d86da6f4\allowbreak{}23f944bc\allowbreak{}32b50434\allowbreak{}b43c381c\allowbreak{}748b8058\allowbreak{}886aefc8\allowbreak{}c09cf7aa\allowbreak{}c54fbeb6\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}DominationCount.\allowbreak{}lean} &
+166 &
+\texttt{9a8c6e14\allowbreak{}8f8de6e6\allowbreak{}752bb8c6\allowbreak{}5d97e501\allowbreak{}583c1f40\allowbreak{}59a49ff3\allowbreak{}e683f3c7\allowbreak{}bb35c68a\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}TransversalCriterion.\allowbreak{}lean}
+& 239 &
+\texttt{00f26a39\allowbreak{}d89ddad8\allowbreak{}98bb0917\allowbreak{}761035e9\allowbreak{}19d08c96\allowbreak{}ba272496\allowbreak{}4a2128f2\allowbreak{}f8805c8b\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}TertiaryColour.\allowbreak{}lean} &
+162 &
+\texttt{8b58b09d\allowbreak{}7a91d7b8\allowbreak{}b09edcd2\allowbreak{}a830778e\allowbreak{}a6a9b1e4\allowbreak{}9d56f89a\allowbreak{}30d116c3\allowbreak{}01e4084b\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}TertiaryReduction.\allowbreak{}lean}
+& 57 &
+\texttt{32ef5237\allowbreak{}b02e1973\allowbreak{}399e2b9d\allowbreak{}e614432c\allowbreak{}c2502655\allowbreak{}ad9441a1\allowbreak{}1ee1fa82\allowbreak{}7831ea2c\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}TriangleFreeSix.\allowbreak{}lean} &
+101 &
+\texttt{f49fd83e\allowbreak{}e4adf10c\allowbreak{}f760e690\allowbreak{}52e7deed\allowbreak{}327ffe67\allowbreak{}49102cf3\allowbreak{}724536ab\allowbreak{}015c7aea\allowbreak{}} \\
+\texttt{Formalization/\allowbreak{}MathlibStatement.\allowbreak{}lean} &
+32 &
+\texttt{35b536c0\allowbreak{}bad766e6\allowbreak{}c8d7ef0a\allowbreak{}deb3a2a4\allowbreak{}f824a727\allowbreak{}e1c1209e\allowbreak{}ae0db7d1\allowbreak{}811bdc17\allowbreak{}} \\
+\texttt{comparator.\allowbreak{}json} & &
+\texttt{a0322ccb\allowbreak{}9a7a1977\allowbreak{}7dded5cf\allowbreak{}60908c5e\allowbreak{}7ea902e3\allowbreak{}1c83cdb7\allowbreak{}192ffc4a\allowbreak{}2f5ab615\allowbreak{}} \\
+\texttt{manuscript/\allowbreak{}paper.\allowbreak{}tex} & 93 &
+\texttt{71ae588a\allowbreak{}d40d801a\allowbreak{}645ee88b\allowbreak{}6e42d84c\allowbreak{}0133b45a\allowbreak{}d52ade8e\allowbreak{}3bdea2d9\allowbreak{}ab430326\allowbreak{}} \\
+\texttt{manuscript/\allowbreak{}paper.\allowbreak{}pdf} & &
+\texttt{466028b5\allowbreak{}8ea5ea90\allowbreak{}a829ece1\allowbreak{}09b6a93e\allowbreak{}7bd948a2\allowbreak{}6506b4a1\allowbreak{}35b279ab\allowbreak{}133f32fc\allowbreak{}} \\
+\texttt{reference/\allowbreak{}CYCLE\_\allowbreak{}FORESTS.\allowbreak{}md}
+& 166 &
+\texttt{131f299c\allowbreak{}95c67e54\allowbreak{}13bfdf7a\allowbreak{}9bbb2fbd\allowbreak{}001b0f96\allowbreak{}c31abdd7\allowbreak{}70b3d64e\allowbreak{}83a56f21\allowbreak{}} \\
+\texttt{reference/\allowbreak{}Obstruction.\allowbreak{}lean} & 62 &
+\texttt{cfca53e0\allowbreak{}beda03b7\allowbreak{}7451db06\allowbreak{}218f2009\allowbreak{}caedb1f4\allowbreak{}55e46ad1\allowbreak{}a655092f\allowbreak{}0226367b\allowbreak{}} \\
+\texttt{reference/\allowbreak{}LeanWebDownload.\allowbreak{}lean} &
+16653 &
+\texttt{2e14ad4b\allowbreak{}fcfc0b9d\allowbreak{}6c90511a\allowbreak{}68f94320\allowbreak{}5a517244\allowbreak{}eace08db\allowbreak{}b2a4ae86\allowbreak{}4807ce69\allowbreak{}} \\
+\end{longtable}
+}
+
+The developments are one proof. Ignoring comments and blank lines, the
+Playground equals \texttt{import Mathlib}, the 20 modules concatenated
+in dependency order without their \texttt{import} lines, and three
+\texttt{\#print axioms} commands. \texttt{Solution.\allowbreak{}lean} is
+byte-identical to the Playground. Each module is byte-identical to
+\texttt{manuscript/\allowbreak{}repro/\allowbreak{}src/\allowbreak{}}
+and has the SHA-256 recorded for it in the original kernel report
+\texttt{manuscript/\allowbreak{}repro/\allowbreak{}results/\allowbreak{}orbit-\allowbreak{}kernel.\allowbreak{}json}.
+The compact Playground keeps exactly the declarations in the
+solution\textquotesingle s exported proof closure, without comments.
+\texttt{replay.\allowbreak{}sh} regenerates it byte for byte from that
+export (§5.3).
+
+The Comparator configuration names the two theorems, no definition
+holes, and the permitted axioms \texttt{propext},
+\texttt{Quot.\allowbreak{}sound} and
+\texttt{Classical.\allowbreak{}choice}.
+
+\section{4. Environment and pins}\label{environment-and-pins}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pin
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lean toolchain &
+\texttt{leanprover/\allowbreak{}lean4:v4.\allowbreak{}37.\allowbreak{}0-\allowbreak{}rc1},
+commit
+\texttt{0b77e129\allowbreak{}52ad3907\allowbreak{}7d80d8bd\allowbreak{}6b66d601\allowbreak{}f225c321\allowbreak{}}.
+The release contains Lake and the bundled checkers \\
+Mathlib &
+\texttt{31ce06ea\allowbreak{}adf4a200\allowbreak{}c0e1407c\allowbreak{}5f10953c\allowbreak{}f606b8f8\allowbreak{}}
+(tag \texttt{v4.\allowbreak{}37.\allowbreak{}0-\allowbreak{}rc1}) \\
+plausible &
+\texttt{0d8633ef\allowbreak{}c105d6b1\allowbreak{}5b59a810\allowbreak{}3614ae02\allowbreak{}91ee8827\allowbreak{}} \\
+LeanSearchClient &
+\texttt{146200e1\allowbreak{}ecbf7397\allowbreak{}e361475b\allowbreak{}5c0905ad\allowbreak{}c5fe0670\allowbreak{}} \\
+importGraph &
+\texttt{cf947504\allowbreak{}529b8e2e\allowbreak{}e114e852\allowbreak{}133d13e4\allowbreak{}ac923e9b\allowbreak{}} \\
+proofwidgets &
+\texttt{197b8bdf\allowbreak{}d8bbfea6\allowbreak{}dff6ac04\allowbreak{}170a710b\allowbreak{}231c3aaa\allowbreak{}} \\
+aesop &
+\texttt{637fdbb8\allowbreak{}689a3387\allowbreak{}a82568b0\allowbreak{}7355231f\allowbreak{}892144d7\allowbreak{}} \\
+Qq &
+\texttt{ad0c9f87\allowbreak{}cfe7b41b\allowbreak{}93446472\allowbreak{}004724a1\allowbreak{}646a22f4\allowbreak{}} \\
+batteries &
+\texttt{87486d54\allowbreak{}7af639cb\allowbreak{}39c01f0d\allowbreak{}2f8025aa\allowbreak{}47d7dde1\allowbreak{}} \\
+Cli &
+\texttt{c830de39\allowbreak{}b67d5d44\allowbreak{}7d854a4e\allowbreak{}390fff9b\allowbreak{}b0a9c897\allowbreak{}} \\
+Exporter & \texttt{leanexport} (lean4export 3.1.0, export format 3.1.0),
+bundled \\
+Kernels & \texttt{leanchecker} and
+\texttt{leanchecker-\allowbreak{}paranoid} (Lean\textquotesingle s C++
+kernel), \texttt{lean4lean} (Lean 4 kernel written in Lean),
+\texttt{nanoda\_\allowbreak{}bin} (Rust),
+\texttt{con-\allowbreak{}leche} and \texttt{con-\allowbreak{}ron} (run
+in their \texttt{-\allowbreak{}-\allowbreak{}verified} mode). All are
+bundled with the toolchain above \\
+Machine for §5 & Apple M4, 16 GiB, macOS 27.2.1 (build 26B131),
+\texttt{Darwin 27.\allowbreak{}2.\allowbreak{}0 arm64} \\
+\end{longtable}
+}
+
+\texttt{scripts/\allowbreak{}replay.\allowbreak{}sh} checks every
+revision on each run, together with clean working trees and the Lean
+githash. SHA-256 of the binaries used (platform-specific, from
+\texttt{evidence/\allowbreak{}local/\allowbreak{}run-\allowbreak{}A-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29-\allowbreak{}fresh-\allowbreak{}clone/\allowbreak{}versions.\allowbreak{}txt}):
+
+\begin{verbatim}
+c7da4c1b7adf0834e19aff92bf06da80172405a93f54964b4abbe820366a96de  lean
+a623e36bff59ad0b3df78fbce7bb282176e91fd0d6df6de75b8dd4b83caf9d3c  lake
+748692e11022c0d73fc0d206631b47520efae6de8cd883c4f4f3ce86b592cd17  leanexport
+126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00  leanchecker
+7e0f8d1ac8cf1f7afc4ba4aac995d3a4ee1dc4d3bc5652ee935c9f5d1672b53a  leanchecker-paranoid
+5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea  lean4lean
+f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778  nanoda_bin
+b45954719eb53f78de8d475f69fda7a26e1fd183e517190302c631f0ff7c91b2  con-leche
+4208f2d49ee6dffabb2d4cc7fd90814ca14b7fda0a35e5c4710f717b511924fa  con-ron
+\end{verbatim}
+
+\section{5. Independently reproduced
+results}\label{independently-reproduced-results}
+
+\textbf{Run A0 (aborted, kept).} \texttt{git clone} of commit
+\texttt{01043534\allowbreak{}4faf03ec\allowbreak{}4cb54232\allowbreak{}77283571\allowbreak{}7d21e976\allowbreak{}}
+into an empty directory, then \texttt{lake exe cache get} and
+\texttt{scripts/\allowbreak{}replay.\allowbreak{}sh} on 29 November
+2026. Steps 1 to 8, which include every Comparator step, succeeded on
+both solutions. Step 9, an extra \texttt{leanchecker} pass, ran one
+invocation over all modules. It was killed (exit 137, signal 9) without
+output on this 16 GiB machine. Each module checks separately, so the
+script now runs one invocation per module. The negative controls did not
+run. Logs:
+\texttt{evidence/\allowbreak{}local/\allowbreak{}run-\allowbreak{}A0-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29-\allowbreak{}aborted/\allowbreak{}}.
+
+\textbf{Run A (archived evidence).} \texttt{git clone} of commit
+\texttt{e445603f\allowbreak{}54b7377a\allowbreak{}25ef3b7f\allowbreak{}651df779\allowbreak{}f351af97\allowbreak{}}
+into an empty directory. Then \texttt{lake exe cache get},
+\texttt{scripts/\allowbreak{}replay.\allowbreak{}sh} and
+\texttt{scripts/\allowbreak{}negative-\allowbreak{}controls.\allowbreak{}sh},
+from 16:39:38 to 16:45:47 UTC on 29 November 2026 (6 min 9 s in all).
+Lake fetched the nine pinned packages from GitHub at their pinned
+revisions. The 8,946 Mathlib \texttt{.\allowbreak{}olean} archives came
+from the user-level Mathlib cache (§9). The Lean sources at that commit
+are identical to those of the release candidate. The scripts differ only
+in the two changes listed in §11. The raw logs and the three exports
+(\texttt{xz}-compressed) are in
+\texttt{evidence/\allowbreak{}local/\allowbreak{}run-\allowbreak{}A-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29-\allowbreak{}fresh-\allowbreak{}clone/\allowbreak{}}.
+
+\textbf{Run B (release-candidate check).} Pending at this revision. It
+is recorded in the next revision, together with its logs.
+
+\subsection{5.1 Comparator\textquotesingle s steps,
+reproduced}\label{comparators-steps-reproduced}
+
+\texttt{lake comparator} judges a solution in five steps: build, export,
+\texttt{compare\_\allowbreak{}statements},
+\texttt{check\_\allowbreak{}axioms} and kernels. Each step was
+reproduced with the same inputs, for \texttt{Solution.\allowbreak{}lean}
+and for
+\texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Compact.\allowbreak{}lean}.
+The bubblewrap sandbox was not used, because it needs Linux and the run
+was on macOS.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Comparator step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How it was reproduced
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence (\texttt{logs/\allowbreak{}})
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+build challenge / solutions &
+\texttt{lake build TriangleFree Challenge Solution Compact} (18,343
+jobs) & success. The only \texttt{sorry} warnings are at
+\texttt{Challenge.\allowbreak{}lean:19:8} and \texttt{25:8} &
+\texttt{lake\_\allowbreak{}build.\allowbreak{}log.\allowbreak{}xz} \\
+export challenge / solutions & the bundled
+\texttt{leanexport M -\allowbreak{}-\allowbreak{} <targets>}, with the
+targets \texttt{compareIt} passes: \texttt{Quot},
+\texttt{Quot.\allowbreak{}mk}, \texttt{Quot.\allowbreak{}lift},
+\texttt{Quot.\allowbreak{}ind}, the two theorems, the three axioms and
+the 26 kernel primitives
+(\texttt{export\_\allowbreak{}targets.\allowbreak{}txt}) & Challenge:
+3,791 constants, 11,766,793 bytes. Solution: 8,783 constants, 41,193,160
+bytes. Compact: 8,783 constants, 41,193,370 bytes &
+\texttt{export\_\allowbreak{}*.\allowbreak{}err},
+\texttt{.\allowbreak{}.\allowbreak{}/\allowbreak{}*.\allowbreak{}ndjson.\allowbreak{}xz} \\
+\texttt{compare\_\allowbreak{}statements} &
+\texttt{scripts/\allowbreak{}CompareLocal.\allowbreak{}lean} calls the
+toolchain\textquotesingle s own
+\texttt{Lake.\allowbreak{}Check.\allowbreak{}compareAt}, with the
+theorems and the axioms as targets and the primitive list copied from
+\texttt{Lake/\allowbreak{}CLI/\allowbreak{}Check.\allowbreak{}lean} &
+success, for both solutions &
+\texttt{compare\_\allowbreak{}*.\allowbreak{}log} \\
+\texttt{check\_\allowbreak{}axioms} &
+\texttt{Lake.\allowbreak{}Check.\allowbreak{}checkAxioms} with the
+permitted axioms & success, for both solutions. Axioms in the closure:
+\texttt{propext}, \texttt{Classical.\allowbreak{}choice},
+\texttt{Quot.\allowbreak{}sound} &
+\texttt{compare\_\allowbreak{}*.\allowbreak{}log} \\
+kernel "Lean paranoid" &
+\texttt{leanchecker-\allowbreak{}paranoid -\allowbreak{}-\allowbreak{}silent -\allowbreak{}-\allowbreak{}from-\allowbreak{}export <export>}
+& exit 0, both solutions &
+\texttt{kernel\_\allowbreak{}*-\allowbreak{}lean-\allowbreak{}paranoid.\allowbreak{}*} \\
+kernel "lean4lean" &
+\texttt{lean4lean -\allowbreak{}-\allowbreak{}import <export>} & exit 0,
+"checked 8037 declarations", both solutions &
+\texttt{kernel\_\allowbreak{}*-\allowbreak{}lean4lean.\allowbreak{}*} \\
+kernel "nanoda" &
+\texttt{nanoda\_\allowbreak{}bin nanoda\_\allowbreak{}<s>.\allowbreak{}json},
+the configuration comparator writes & exit 0, both solutions. A second
+run with \texttt{print\_\allowbreak{}success\_\allowbreak{}message}
+reports "Checked 8783 declarations with no typechecker errors". It also
+reports one pretty-printer error, "Unable to print axioms": that
+configuration asks it to print nothing. The axioms are checked by
+\texttt{check\_\allowbreak{}axioms} &
+\texttt{kernel\_\allowbreak{}*-\allowbreak{}nanoda*.\allowbreak{}out} \\
+kernel "con-leche" & \texttt{con-\allowbreak{}leche <export>} & exit 0,
+"accepted 8040 declarations (-\/-verified)", both solutions &
+\texttt{kernel\_\allowbreak{}*-\allowbreak{}con-\allowbreak{}leche.\allowbreak{}*} \\
+kernel "con-ron" & \texttt{con-\allowbreak{}ron <export>} & exit 0,
+"accepted 8040 declarations (-\/-verified)", both solutions &
+\texttt{kernel\_\allowbreak{}*-\allowbreak{}con-\allowbreak{}ron.\allowbreak{}*} \\
+kernel "Lean default" &
+\texttt{leanchecker -\allowbreak{}-\allowbreak{}silent -\allowbreak{}-\allowbreak{}from-\allowbreak{}export <export>}
+& exit 0, both solutions &
+\texttt{kernel\_\allowbreak{}*-\allowbreak{}lean-\allowbreak{}default.\allowbreak{}*} \\
+\end{longtable}
+}
+
+The kernels ran as comparator runs them: \texttt{env -\allowbreak{}i}
+with only \texttt{PATH}, \texttt{HOME} and
+\texttt{LEAN\_\allowbreak{}ABORT\_\allowbreak{}ON\_\allowbreak{}PANIC=1},
+from an empty temporary working directory. The command lines are those
+of
+\texttt{Lake.\allowbreak{}CLI.\allowbreak{}Check.\allowbreak{}bundledKernels}
+and \texttt{runBuiltinKernel} in the toolchain source. The declaration
+counts differ between kernels because each counts differently (nanoda
+counts every exported constant). The two solutions have the same proof
+closure. Their exports differ only in the module name they record.
+SHA-256 of the uncompressed exports
+(\texttt{exports.\allowbreak{}sha256},
+\texttt{summary.\allowbreak{}txt}):
+
+\begin{verbatim}
+95e739633d16bcb5273d513e9bac0ece9ffa02193a941162c1ab242db54b3eed  Challenge.ndjson
+7be8728e8503438333bdb541891e22fbc3d498648e06226a44684ff05f74f3c5  Solution.ndjson
+dd450c761e13e8b0a649d241dd9473ade3865a6c075fcdf7865443918c9882c9  TriangleFreeSix_Compact.ndjson
+\end{verbatim}
+
+\subsection{5.2 Axiom audit}\label{axiom-audit}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Development
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{\#print axioms} of the two Mathlib theorems and of
+\texttt{ClosureResearch.\allowbreak{}triangleFreeFiveGoal}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+20 modules (\texttt{import MathlibStatement}) &
+\texttt{[propext,\allowbreak{} Classical.\allowbreak{}choice,\allowbreak{} Quot.\allowbreak{}sound]}
+for all three \\
+\texttt{Solution.\allowbreak{}lean} &
+\texttt{[propext,\allowbreak{} Classical.\allowbreak{}choice,\allowbreak{} Quot.\allowbreak{}sound]}
+for all three (also printed by the file itself) \\
+\texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Compact.\allowbreak{}lean}
+&
+\texttt{[propext,\allowbreak{} Classical.\allowbreak{}choice,\allowbreak{} Quot.\allowbreak{}sound]}
+for all three \\
+exported closure
+(\texttt{Lake.\allowbreak{}Check.\allowbreak{}usedAxioms}) &
+\texttt{propext}, \texttt{Classical.\allowbreak{}choice},
+\texttt{Quot.\allowbreak{}sound}, for both solutions \\
+\end{longtable}
+}
+
+The static scan of \texttt{check\_\allowbreak{}sources.\allowbreak{}py}
+finds none of \texttt{sorry}, \texttt{admit}, \texttt{axiom},
+\texttt{native\_\allowbreak{}decide},
+\texttt{implemented\_\allowbreak{}by}, \texttt{extern}, \texttt{unsafe},
+\texttt{opaque} or \texttt{debug.\allowbreak{}} options outside comments
+in the solutions or the modules. Since
+\texttt{native\_\allowbreak{}decide} and
+\texttt{implemented\_\allowbreak{}by} are absent, nothing in the proof
+relies on compiled code or on \texttt{Lean.\allowbreak{}ofReduceBool}.
+
+\subsection{5.3 Additional checks}\label{additional-checks}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{check\_\allowbreak{}sources.\allowbreak{}py} (§3): all
+  identities hold
+  (\texttt{check\_\allowbreak{}sources.\allowbreak{}log}). This includes
+  the per-module SHA-256 recorded in the original kernel report, and the
+  identity of the frozen definitions with
+  \texttt{reference/\allowbreak{}LeanWebDownload.\allowbreak{}lean}.
+\item
+  \texttt{scripts/\allowbreak{}axioms/\allowbreak{}TargetMatch.\allowbreak{}lean}:
+  the original target
+  \texttt{Transition.\allowbreak{}TriangleFreeFiveGoal}, restated
+  verbatim, is accepted as the type of
+  \texttt{ClosureResearch.\allowbreak{}triangleFreeFiveGoal}
+  (\texttt{target\_\allowbreak{}match.\allowbreak{}log}).
+\item
+  \texttt{scripts/\allowbreak{}make\_\allowbreak{}compact.\allowbreak{}py}
+  regenerates
+  \texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Compact.\allowbreak{}lean}
+  byte for byte from the Playground and the solution\textquotesingle s
+  export (\texttt{compact.\allowbreak{}log}).
+\item
+  \texttt{leanchecker}, one invocation per module, replayed the 20
+  modules, \texttt{Solution} and
+  \texttt{TriangleFreeSix\_\allowbreak{}Compact} in
+  Lean\textquotesingle s kernel: exit 0 for each
+  (\texttt{leanchecker\_\allowbreak{}modules.\allowbreak{}log}).
+\end{itemize}
+
+\subsection{5.4 Negative controls}\label{negative-controls}
+
+Each control must be rejected. All were
+(\texttt{logs/\allowbreak{}negative-\allowbreak{}controls.\allowbreak{}stdout.\allowbreak{}log},
+\texttt{negative/\allowbreak{}}).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Control
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observed
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A. The challenge used as its own solution &
+\texttt{check\_\allowbreak{}axioms} fails &
+\texttt{Illegal axiom detected: 'sorryAx'} \\
+B. Challenge with the degree bound changed from 6 to 7 (a statement the
+solution does not prove) & \texttt{compare\_\allowbreak{}statements}
+fails &
+\texttt{Challenge and solution theorem statement do not match: 'mathlib\_\allowbreak{}triangleFree\_\allowbreak{}maxDegreeSix\_\allowbreak{}fiveColorable'} \\
+C. In the solution export, the proof of
+\texttt{mathlib\_\allowbreak{}triangleFree\_\allowbreak{}maxDegreeSix\_\allowbreak{}fiveColorable}
+replaced by that of an unrelated closed theorem
+(\texttt{noConfusion\_\allowbreak{}of\_\allowbreak{}Nat.\allowbreak{}aux}
+from Lean\textquotesingle s prelude) & every kernel rejects & Lean
+paranoid exit 1; lean4lean exit 134 (panic, abort); nanoda exit 101
+(\texttt{assertion failed: self.\allowbreak{}def\_\allowbreak{}eq(u,\allowbreak{} v)});
+con-leche exit 1 (\texttt{type mismatch}); con-ron exit 1
+(\texttt{type mismatch}); Lean default exit 1 \\
+\end{longtable}
+}
+
+\section{6. Externally reported
+results}\label{externally-reported-results}
+
+\textbf{None.} No result produced outside the machine of §4 is archived,
+and no Comparator Live output exists for this repository. A result
+reported later will be added verbatim to
+\texttt{evidence/\allowbreak{}external/\allowbreak{}}, with its date and
+source, and cross-checked against the local exports.
+
+\texttt{evidence/\allowbreak{}external/\allowbreak{}README.\allowbreak{}md}
+documents an observation of the service, not a verification result.
+Comparator Live receives the challenge and the solution in a single HTTP
+request. A 280,083-byte request containing a dummy challenge and
+solution was answered with \texttt{413 Payload Too Large} before any
+check started. The site then shows "No output generated". The full
+solution is 265,422 bytes. After submitting it, the user saw that
+message, which is consistent with this limit. The R-000 solution of
+86,760 bytes was accepted by the same site on 28 November 2026. The
+limit was not measured further. The compact solution (134,449 bytes)
+passes every local check of §5. Whether it fits the
+site\textquotesingle s limit is not known.
+
+\section{7. Historical results (not re-executed
+here)}\label{historical-results-not-re-executed-here}
+
+\texttt{evidence/\allowbreak{}historical/\allowbreak{}} keeps runs made
+on 29 November 2026 before this repository existed.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{project-\allowbreak{}replay-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29/\allowbreak{}}:
+  the research project\textquotesingle s full replay (33 modules, 111
+  targets, including earlier partial results and the competing-closure
+  work). Every module passed Lean, its axiom audit, \texttt{leanchecker}
+  and Nanoda. Its report and combined export are
+  \texttt{manuscript/\allowbreak{}repro/\allowbreak{}results/\allowbreak{}orbit-\allowbreak{}kernel.\allowbreak{}json}
+  and
+  \texttt{forest-\allowbreak{}proofs.\allowbreak{}jsonl.\allowbreak{}gz}.
+  Nanoda accepted the 11,268 declarations of that export.
+\item
+  \texttt{independent-\allowbreak{}audit-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}29/\allowbreak{}}:
+  an adversarial audit of the proof by an AI system (Claude). It
+  contains the report, an independent rebuild with leanchecker and
+  Nanoda (8,776 declarations), a counterexample search on 14,872
+  triangle-free graphs for the one-sided claims (0 failures, with a
+  positive control), and the first local Comparator runs. \textbf{It is
+  not a human review.}
+\item
+  \texttt{manuscript/\allowbreak{}repro/\allowbreak{}results/\allowbreak{}}:
+  runs made by the manuscript\textquotesingle s author (Codex) with its
+  own driver,
+  \texttt{manuscript/\allowbreak{}repro/\allowbreak{}comparator/\allowbreak{}check.\allowbreak{}zsh}.
+\end{itemize}
+
+\section{8. Continuous integration}\label{continuous-integration}
+
+\texttt{ci/\allowbreak{}github-\allowbreak{}actions-\allowbreak{}ci.\allowbreak{}yml}
+defines four jobs on \texttt{ubuntu-\allowbreak{}24.\allowbreak{}04}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{checksums}: runs \texttt{sha256sum -\allowbreak{}c SHA256SUMS}
+  and \texttt{check\_\allowbreak{}sources.\allowbreak{}py}.
+\item
+  \texttt{replay}: runs \texttt{lake exe cache get}, then
+  \texttt{replay.\allowbreak{}sh} and
+  \texttt{negative-\allowbreak{}controls.\allowbreak{}sh}.
+\item
+  \texttt{comparator}: installs bubblewrap, allows unprivileged user
+  namespaces, then runs the real
+  \texttt{lake comparator -\allowbreak{}-\allowbreak{}paranoid -\allowbreak{}-\allowbreak{}json}
+  through \texttt{scripts/\allowbreak{}comparator.\allowbreak{}sh} on a
+  clone where nothing has been built.
+\item
+  \texttt{manuscript}: builds the manuscript and this record with
+  Tectonic 0.17.0.
+\end{enumerate}
+
+\textbf{No CI result exists.} GitHub refuses a push that adds a file
+under \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}}
+unless the pushing token has the \texttt{workflow} scope, and the token
+used here lacks it. The workflow is therefore stored in
+\texttt{ci/\allowbreak{}}, where GitHub does not run it. To enable it,
+run
+\texttt{gh auth refresh -\allowbreak{}h github.\allowbreak{}com -\allowbreak{}s workflow},
+copy the file to
+\texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}
+and push. Until then, no sandboxed comparator result exists.
+
+\section{9. Scope and limitations}\label{scope-and-limitations}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Meaning of the statement.} Comparator and the kernels certify
+  that the proof proves the statement as written. They cannot certify
+  that it means what §2.2 says. That reading has to be checked by a
+  human against the eight lines of §2.1. They use only standard Mathlib
+  definitions.
+\item
+  \textbf{Trusted base.} Lean\textquotesingle s kernel or, in paranoid
+  mode, at least one of the six kernels. The Mathlib definitions the
+  statement uses (\texttt{SimpleGraph}, \texttt{CliqueFree},
+  \texttt{degree}, \texttt{Colorable}, \texttt{chromaticNumber},
+  \texttt{Fintype}, \texttt{Fin}, \ldots). The comparison checks that
+  challenge and solution use the same constants, not that
+  Mathlib\textquotesingle s definitions are right. \texttt{leanexport}
+  and the export format. The toolchain binaries listed in §4, as
+  distributed by the Lean release.
+\item
+  \textbf{No sandbox.} The local runs in §5 executed
+  Lake\textquotesingle s comparison code and the kernels directly. The
+  bubblewrap sandbox protects against a malicious solution build and
+  does not change the verdict on these inputs. The solution source was
+  read in full before it was run, and it is the
+  project\textquotesingle s own proof. No sandboxed run exists (§6, §8).
+\item
+  \textbf{One machine.} §5 ran on one Apple-silicon Mac. Linux has not
+  been tested. Run A reused Mathlib archives already present in the
+  user-level Mathlib cache, which Mathlib addresses by hash. Run B
+  repeated the check with an empty Mathlib cache, downloading every
+  archive.
+\item
+  \textbf{Independence of the kernels.} The six kernels share the
+  exporter, its export and the toolchain that produced the
+  \texttt{.\allowbreak{}olean} files. \texttt{leanchecker} and
+  \texttt{leanchecker-\allowbreak{}paranoid} are the same C++ kernel in
+  two modes. lean4lean, nanoda, con-leche and con-ron are separate
+  implementations.
+\item
+  \textbf{The manuscript is outside this record.} It was prepared by an
+  AI system (Codex), and its byline is open. Its correspondence table
+  (\texttt{manuscript/\allowbreak{}CORRESPONDENCE.\allowbreak{}md}) is
+  informative only. One entry there is inexact. For the four-site step
+  it cites \texttt{pairedSitesDegree} and \texttt{pairedSitesDegreeOr},
+  which are not in the proof closure. The step uses
+  \texttt{degreeOnTwoEdges}, \texttt{fourSitesAwayPort} and
+  \texttt{fourSiteDomination} (see
+  \texttt{Formalization/\allowbreak{}BLUEPRINT.\allowbreak{}md}). The
+  manuscript has not been reviewed by a human mathematician. Its novelty
+  and the literature are discussed in
+  \texttt{manuscript/\allowbreak{}LITERATURE.\allowbreak{}md}, not here.
+\item
+  \textbf{Unused code.} The modules also contain earlier partial results
+  (for example a girth-five development in
+  \texttt{R142.\allowbreak{}lean} and the orbit utilities of
+  \texttt{OrbitRank.\allowbreak{}lean}) that the final theorem does not
+  use. Their premises, such as square-freeness, do not enter the
+  certified statement: the comparison checks the statement, and the
+  kernels check the whole closure.
+\item
+  \textbf{Warnings.} The build emits deprecation and linter warnings,
+  unchanged in the research sources. They do not affect the kernel
+  check.
+\item
+  \textbf{Manuscript PDF.} Rebuilding
+  \texttt{manuscript/\allowbreak{}paper.\allowbreak{}tex} with Tectonic
+  0.17.0 gives a PDF of the same size as
+  \texttt{manuscript/\allowbreak{}paper.\allowbreak{}pdf}. The two files
+  differ in 64 bytes, in the document ID and in one compressed metadata
+  stream. The text was not compared further.
+\end{enumerate}
+
+\section{10. Reproduction}\label{reproduction}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ clone }\OperatorTok{\textless{}}\NormalTok{repository}\OperatorTok{\textgreater{}}\NormalTok{ five{-}colouring{-}triangle{-}free }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ five{-}colouring{-}triangle{-}free}
+\ExtensionTok{shasum} \AttributeTok{{-}a}\NormalTok{ 256 }\AttributeTok{{-}c}\NormalTok{ SHA256SUMS           }\CommentTok{\# or sha256sum {-}c SHA256SUMS on Linux}
+\ExtensionTok{lake}\NormalTok{ exe cache get                    }\CommentTok{\# Mathlib 31ce06e and its .olean cache}
+\ExtensionTok{scripts/replay.sh}\NormalTok{ out                 }\CommentTok{\# §5.1–5.3; exits nonzero on any failure}
+\ExtensionTok{scripts/negative{-}controls.sh}\NormalTok{ out      }\CommentTok{\# §5.4; each control must be rejected}
+\ExtensionTok{scripts/comparator.sh}\NormalTok{ out/comparator{-}report.json   }\CommentTok{\# Linux + bubblewrap, clean build only}
+\end{Highlighting}
+\end{Shaded}
+
+To reproduce without any local cache, set
+\texttt{MATHLIB\_\allowbreak{}CACHE\_\allowbreak{}DIR} to an empty
+directory before \texttt{lake exe cache get}. For Comparator Live, paste
+\texttt{Challenge.\allowbreak{}lean} as the challenge and
+\texttt{Playground/\allowbreak{}TriangleFreeSix\_\allowbreak{}Compact.\allowbreak{}lean}
+as the solution.
+
+\section{11. Revisions and checksums}\label{revisions-and-checksums}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Revision
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Reed research repository \texttt{verification/\allowbreak{}} (frozen
+definitions) &
+\texttt{52b926ca\allowbreak{}24ffec9e\allowbreak{}b2cdbf0a\allowbreak{}c9c33775\allowbreak{}5d5a3d0e\allowbreak{}} \\
+Lean &
+\texttt{0b77e129\allowbreak{}52ad3907\allowbreak{}7d80d8bd\allowbreak{}6b66d601\allowbreak{}f225c321\allowbreak{}}
+(v4.37.0-rc1) \\
+Mathlib &
+\texttt{31ce06ea\allowbreak{}adf4a200\allowbreak{}c0e1407c\allowbreak{}5f10953c\allowbreak{}f606b8f8\allowbreak{}} \\
+This repository, run A0 &
+\texttt{01043534\allowbreak{}4faf03ec\allowbreak{}4cb54232\allowbreak{}77283571\allowbreak{}7d21e976\allowbreak{}} \\
+This repository, run A &
+\texttt{e445603f\allowbreak{}54b7377a\allowbreak{}25ef3b7f\allowbreak{}651df779\allowbreak{}f351af97\allowbreak{}} \\
+This repository, release candidate & tag
+\texttt{v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}rc1} \\
+\end{longtable}
+}
+
+Between run A\textquotesingle s commit and the release candidate, the
+Lean sources, \texttt{Challenge.\allowbreak{}lean},
+\texttt{Solution.\allowbreak{}lean}, both Playground files,
+\texttt{comparator.\allowbreak{}json} and the Lake configuration are
+unchanged
+(\texttt{git diff e445603 v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}rc1 -\allowbreak{}-\allowbreak{} '*.\allowbreak{}lean' comparator.\allowbreak{}json lakefile.\allowbreak{}toml lake-\allowbreak{}manifest.\allowbreak{}json lean-\allowbreak{}toolchain}
+is empty). The scripts changed in two ways. A Python bytecode file
+committed by mistake
+(\texttt{scripts/\allowbreak{}\_\allowbreak{}\_\allowbreak{}pycache\_\allowbreak{}\_\allowbreak{}/\allowbreak{}prune.\allowbreak{}cpython-\allowbreak{}313.\allowbreak{}pyc})
+was removed and
+\texttt{\_\allowbreak{}\_\allowbreak{}pycache\_\allowbreak{}\_\allowbreak{}/\allowbreak{}}
+ignored.
+\texttt{scripts/\allowbreak{}make\_\allowbreak{}compact.\allowbreak{}py}
+no longer writes bytecode. The other changes add this record, the
+README, the citation metadata, the module map and the evidence.
+
+\texttt{SHA256SUMS} at the repository root lists every tracked file
+except itself.
+
+\section{12. Provenance of this record}\label{provenance-of-this-record}
+
+Claude (Anthropic), working in a Claude Code session for Gaël Meloux,
+prepared this record. It assembled the repository, adapted the replay,
+comparison and control scripts from the R-000 package, and ran every
+check in §5. The manuscript and its reproduction kit were prepared in a
+separate session (Codex) and are included unchanged. The records in §7
+come from earlier runs on the same day. No certificate, log or result
+has been written by hand or edited. Every log under
+\texttt{evidence/\allowbreak{}local/\allowbreak{}} is the raw output of
+the command named in §5.
+
+The original research folders were only read. An aggregate SHA-256 over
+their files was taken before and after the preparation of this
+repository
+(\texttt{evidence/\allowbreak{}local/\allowbreak{}reed-\allowbreak{}fingerprint.\allowbreak{}json}).
+The comparison after the preparation is recorded in the next revision.
+
+\end{document}

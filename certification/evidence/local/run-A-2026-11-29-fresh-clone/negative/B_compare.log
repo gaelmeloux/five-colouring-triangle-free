@@ -1,0 +1,3 @@
+challenge constants: 3791
+solution constants:  8783
+compare_statements: FAILURE: Challenge and solution theorem statement do not match: 'mathlib_triangleFree_maxDegreeSix_fiveColorable'

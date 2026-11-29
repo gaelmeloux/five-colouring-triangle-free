@@ -1,0 +1,1 @@
+{"use_stdin": false, "export_file_path": "/private/tmp/claude-501/-Users-gaelmeloux-Documents-Reed/187e6315-8f09-4a17-a2b4-605551da05e7/scratchpad/freshA/out/TriangleFreeSix_Compact.ndjson", "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"], "unpermitted_axiom_hard_error": false, "num_threads": 4, "nat_extension": true, "string_extension": true}

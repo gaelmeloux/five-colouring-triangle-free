@@ -83,14 +83,42 @@ definition.
 
 The theorem answers the question asked by A. King (2010) and listed as Problem 3 of the REGS
 2011 problems: does every triangle-free graph of maximum degree at most six have a proper
-5-colouring? This is the case ω = 2, Δ = 6 of Reed's conjecture. The literature status is discussed in
+5-colouring? This is the case $\omega = 2$, $\Delta = 6$ of Reed's conjecture. The literature status is discussed in
 `manuscript/LITERATURE.md`, not in this record.
 
 # 3. Certified artefacts
 
 | File | Lines | SHA-256 |
 |---|---:|---|
-@@ARTEFACTS@@
+| `Challenge.lean` | 29 | `7afb5529e58e246de98b115b4b0d62328ebf45d581f9e36c3275760a069dc2e6` |
+| `Solution.lean` = `Playground/TriangleFreeSix_Playground.lean` | 5553 | `8f2bf13df9f57d353ce29c772ebe9e9947576e48479e0075acf8f65f4db7150a` |
+| `Playground/TriangleFreeSix_Compact.lean` | 2673 | `afed2dc60c4f47e5857e3892559a473358d22fef060ede4fb8d454fe34d95960` |
+| `Formalization/R142.lean` | 1919 | `2bedcade34dbc4c4107beb886e7405d571f0d2c5f2917dadd31d8f62000dc5ec` |
+| `Formalization/CompetingClosures.lean` | 217 | `304237898bac938fcabe6a1e0447f028774a69588ec1079ca1b4cae3cb9e51b6` |
+| `Formalization/OneSide.lean` | 357 | `6ca488cd49c7cfffe38fea037cce6d1a956eb487b03c7d43b1291fde8efb17de` |
+| `Formalization/OrbitRank.lean` | 172 | `4333577855facbc6a525f8545aef6c7e304cfec1ea17c20d346b9b4ecc1b0668` |
+| `Formalization/SmallHoles.lean` | 628 | `fa4d256505ff74328b00e0559b93e9957b234f3b01ff78a33fb0c6b7084b75f0` |
+| `Formalization/ForestReduction.lean` | 332 | `e9ebb562d93c9f2b9b792269c05674da98c9c3c3763fcbe66866f9e050229139` |
+| `Formalization/ForestHigh.lean` | 72 | `5fd0044f57ad8a4b2639a72b78a8b12556c9703034820146e054418a42c5076b` |
+| `Formalization/ForestColour.lean` | 299 | `0b92b91092f0ac2ecbdb737b857d81f2e724478531beb64302ef4f2f35053794` |
+| `Formalization/ForestPlacement.lean` | 136 | `b7ef277e1c74fd31404eedc6ae41608a2108469081aad51336e66daae347bacd` |
+| `Formalization/TertiaryOpt.lean` | 105 | `593c04f5e74c6b752eec5b062b4d43cad72404b39ff3480da2fd551a4be7dbcd` |
+| `Formalization/ForestSites.lean` | 39 | `d678e3a1136a06a16a3c6bb24bf875fe9de553b031ff9db6b1b9af68eee9f909` |
+| `Formalization/ForestCovers.lean` | 146 | `d4f18c743f5c97d289885742af9867a88d8caf3f8caacb80a7cf0ce2c1f273e6` |
+| `Formalization/ForestCost.lean` | 169 | `3cc5a5b5fc5d10a3edb57665a367d41bcf9c2a62edac3c83e8192cd2954d89a4` |
+| `Formalization/BranchExchange.lean` | 146 | `d86da6f423f944bc32b50434b43c381c748b8058886aefc8c09cf7aac54fbeb6` |
+| `Formalization/DominationCount.lean` | 166 | `9a8c6e148f8de6e6752bb8c65d97e501583c1f4059a49ff3e683f3c7bb35c68a` |
+| `Formalization/TransversalCriterion.lean` | 239 | `00f26a39d89ddad898bb0917761035e919d08c96ba2724964a2128f2f8805c8b` |
+| `Formalization/TertiaryColour.lean` | 162 | `8b58b09d7a91d7b8b09edcd2a830778ea6a9b1e49d56f89a30d116c301e4084b` |
+| `Formalization/TertiaryReduction.lean` | 57 | `32ef5237b02e1973399e2b9de614432cc2502655ad9441a11ee1fa827831ea2c` |
+| `Formalization/TriangleFreeSix.lean` | 101 | `f49fd83ee4adf10cf760e69052e7deed327ffe6749102cf3724536ab015c7aea` |
+| `Formalization/MathlibStatement.lean` | 32 | `35b536c0bad766e6c8d7ef0adeb3a2a4f824a727e1c1209eae0db7d1811bdc17` |
+| `comparator.json` |  | `a0322ccb9a7a19777dded5cf60908c5e7ea902e31c83cdb7192ffc4a2f5ab615` |
+| `manuscript/paper.tex` | 93 | `71ae588ad40d801a645ee88b6e42d84c0133b45ad52ade8e3bdea2d9ab430326` |
+| `manuscript/paper.pdf` |  | `466028b58ea5ea90a829ece109b6a93e7bd948a26506b4a135b279ab133f32fc` |
+| `reference/CYCLE_FORESTS.md` | 166 | `131f299c95c67e5413bfdf7a9bbb2fbd001b0f96c31abdd770b3d64e83a56f21` |
+| `reference/Obstruction.lean` | 62 | `cfca53e0beda03b77451db06218f2009caedb1f455e46ad1a655092f0226367b` |
+| `reference/LeanWebDownload.lean` | 16653 | `2e14ad4bfcfc0b9d6c90511a68f943205a517244eace08dbb2a4ae864807ce69` |
 
 The developments are one proof. Ignoring comments and blank lines, the Playground equals
 `import Mathlib`, the 20 modules concatenated in dependency order without their `import` lines,
@@ -119,17 +147,112 @@ axioms `propext`, `Quot.sound` and `Classical.choice`.
 | Cli | `c830de39b67d5d447d854a4e390fff9bb0a9c897` |
 | Exporter | `leanexport` (lean4export 3.1.0, export format 3.1.0), bundled |
 | Kernels | `leanchecker` and `leanchecker-paranoid` (Lean's C++ kernel), `lean4lean` (Lean 4 kernel written in Lean), `nanoda_bin` (Rust), `con-leche` and `con-ron` (run in their `--verified` mode). All are bundled with the toolchain above |
-@@MACHINE@@
+| Machine for §5 | Apple M4, 16 GiB, macOS 27.2.1 (build 26B131), `Darwin 27.2.0 arm64` |
 
 `scripts/replay.sh` checks every revision on each run, together with clean working trees and
 the Lean githash. SHA-256 of the binaries used (platform-specific, from
 `evidence/local/run-A-2026-11-29-fresh-clone/versions.txt`):
 
 ```
-@@BINARIES@@
+c7da4c1b7adf0834e19aff92bf06da80172405a93f54964b4abbe820366a96de  lean
+a623e36bff59ad0b3df78fbce7bb282176e91fd0d6df6de75b8dd4b83caf9d3c  lake
+748692e11022c0d73fc0d206631b47520efae6de8cd883c4f4f3ce86b592cd17  leanexport
+126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00  leanchecker
+7e0f8d1ac8cf1f7afc4ba4aac995d3a4ee1dc4d3bc5652ee935c9f5d1672b53a  leanchecker-paranoid
+5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea  lean4lean
+f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778  nanoda_bin
+b45954719eb53f78de8d475f69fda7a26e1fd183e517190302c631f0ff7c91b2  con-leche
+4208f2d49ee6dffabb2d4cc7fd90814ca14b7fda0a35e5c4710f717b511924fa  con-ron
 ```
 
-@@SECTION5@@
+# 5. Independently reproduced results
+
+**Run A0 (aborted, kept).** `git clone` of commit `010435344faf03ec4cb54232772835717d21e976` into an
+empty directory, then `lake exe cache get` and `scripts/replay.sh` on 29 November 2026. Steps 1 to 8,
+which include every Comparator step, succeeded on both solutions. Step 9, an extra `leanchecker`
+pass, ran one invocation over all modules. It was killed (exit 137, signal 9) without output on
+this 16 GiB machine. Each module checks separately, so the script now runs one invocation per
+module. The negative controls did not run. Logs: `evidence/local/run-A0-2026-11-29-aborted/`.
+
+**Run A (archived evidence).** `git clone` of commit `e445603f54b7377a25ef3b7f651df779f351af97`
+into an empty directory. Then `lake exe cache get`, `scripts/replay.sh` and
+`scripts/negative-controls.sh`, from 16:39:38 to 16:45:47 UTC on 29 November 2026 (6 min 9 s in
+all). Lake fetched the nine pinned packages from GitHub at their pinned revisions. The 8,946 Mathlib
+`.olean` archives came from the user-level Mathlib cache (§9). The Lean sources at that commit are
+identical to those of the release candidate. The scripts differ only in the two changes listed in
+§11. The raw logs and the three exports (`xz`-compressed) are in
+`evidence/local/run-A-2026-11-29-fresh-clone/`.
+
+**Run B (release-candidate check).** Pending at this revision. It is recorded in the next revision, together with its logs.
+
+## 5.1 Comparator's steps, reproduced
+
+`lake comparator` judges a solution in five steps: build, export, `compare_statements`,
+`check_axioms` and kernels. Each step was reproduced with the same inputs, for `Solution.lean`
+and for `Playground/TriangleFreeSix_Compact.lean`. The bubblewrap sandbox was not used, because it
+needs Linux and the run was on macOS.
+
+| Comparator step | How it was reproduced | Result | Evidence (`logs/`) |
+|---|---|---|---|
+| build challenge / solutions | `lake build TriangleFree Challenge Solution Compact` (18,343 jobs) | success. The only `sorry` warnings are at `Challenge.lean:19:8` and `25:8` | `lake_build.log.xz` |
+| export challenge / solutions | the bundled `leanexport M -- <targets>`, with the targets `compareIt` passes: `Quot`, `Quot.mk`, `Quot.lift`, `Quot.ind`, the two theorems, the three axioms and the 26 kernel primitives (`export_targets.txt`) | Challenge: 3,791 constants, 11,766,793 bytes. Solution: 8,783 constants, 41,193,160 bytes. Compact: 8,783 constants, 41,193,370 bytes | `export_*.err`, `../*.ndjson.xz` |
+| `compare_statements` | `scripts/CompareLocal.lean` calls the toolchain's own `Lake.Check.compareAt`, with the theorems and the axioms as targets and the primitive list copied from `Lake/CLI/Check.lean` | success, for both solutions | `compare_*.log` |
+| `check_axioms` | `Lake.Check.checkAxioms` with the permitted axioms | success, for both solutions. Axioms in the closure: `propext`, `Classical.choice`, `Quot.sound` | `compare_*.log` |
+| kernel "Lean paranoid" | `leanchecker-paranoid --silent --from-export <export>` | exit 0, both solutions | `kernel_*-lean-paranoid.*` |
+| kernel "lean4lean" | `lean4lean --import <export>` | exit 0, "checked 8037 declarations", both solutions | `kernel_*-lean4lean.*` |
+| kernel "nanoda" | `nanoda_bin nanoda_<s>.json`, the configuration comparator writes | exit 0, both solutions. A second run with `print_success_message` reports "Checked 8783 declarations with no typechecker errors". It also reports one pretty-printer error, "Unable to print axioms": that configuration asks it to print nothing. The axioms are checked by `check_axioms` | `kernel_*-nanoda*.out` |
+| kernel "con-leche" | `con-leche <export>` | exit 0, "accepted 8040 declarations (--verified)", both solutions | `kernel_*-con-leche.*` |
+| kernel "con-ron" | `con-ron <export>` | exit 0, "accepted 8040 declarations (--verified)", both solutions | `kernel_*-con-ron.*` |
+| kernel "Lean default" | `leanchecker --silent --from-export <export>` | exit 0, both solutions | `kernel_*-lean-default.*` |
+
+The kernels ran as comparator runs them: `env -i` with only `PATH`, `HOME` and
+`LEAN_ABORT_ON_PANIC=1`, from an empty temporary working directory. The command lines are those
+of `Lake.CLI.Check.bundledKernels` and `runBuiltinKernel` in the toolchain source. The
+declaration counts differ between kernels because each counts differently (nanoda counts every
+exported constant). The two solutions have the same proof closure. Their exports differ only in
+the module name they record. SHA-256 of the uncompressed exports (`exports.sha256`, `summary.txt`):
+
+```
+95e739633d16bcb5273d513e9bac0ece9ffa02193a941162c1ab242db54b3eed  Challenge.ndjson
+7be8728e8503438333bdb541891e22fbc3d498648e06226a44684ff05f74f3c5  Solution.ndjson
+dd450c761e13e8b0a649d241dd9473ade3865a6c075fcdf7865443918c9882c9  TriangleFreeSix_Compact.ndjson
+```
+
+## 5.2 Axiom audit
+
+| Development | `#print axioms` of the two Mathlib theorems and of `ClosureResearch.triangleFreeFiveGoal` |
+|---|---|
+| 20 modules (`import MathlibStatement`) | `[propext, Classical.choice, Quot.sound]` for all three |
+| `Solution.lean` | `[propext, Classical.choice, Quot.sound]` for all three (also printed by the file itself) |
+| `Playground/TriangleFreeSix_Compact.lean` | `[propext, Classical.choice, Quot.sound]` for all three |
+| exported closure (`Lake.Check.usedAxioms`) | `propext`, `Classical.choice`, `Quot.sound`, for both solutions |
+
+The static scan of `check_sources.py` finds none of `sorry`, `admit`, `axiom`, `native_decide`,
+`implemented_by`, `extern`, `unsafe`, `opaque` or `debug.` options outside comments in the
+solutions or the modules. Since `native_decide` and `implemented_by` are absent, nothing in the
+proof relies on compiled code or on `Lean.ofReduceBool`.
+
+## 5.3 Additional checks
+
+* `check_sources.py` (§3): all identities hold (`check_sources.log`). This includes the per-module
+  SHA-256 recorded in the original kernel report, and the identity of the frozen definitions with
+  `reference/LeanWebDownload.lean`.
+* `scripts/axioms/TargetMatch.lean`: the original target `Transition.TriangleFreeFiveGoal`, restated
+  verbatim, is accepted as the type of `ClosureResearch.triangleFreeFiveGoal` (`target_match.log`).
+* `scripts/make_compact.py` regenerates `Playground/TriangleFreeSix_Compact.lean` byte for byte
+  from the Playground and the solution's export (`compact.log`).
+* `leanchecker`, one invocation per module, replayed the 20 modules, `Solution` and
+  `TriangleFreeSix_Compact` in Lean's kernel: exit 0 for each (`leanchecker_modules.log`).
+
+## 5.4 Negative controls
+
+Each control must be rejected. All were (`logs/negative-controls.stdout.log`, `negative/`).
+
+| Control | Expected | Observed |
+|---|---|---|
+| A. The challenge used as its own solution | `check_axioms` fails | `Illegal axiom detected: 'sorryAx'` |
+| B. Challenge with the degree bound changed from 6 to 7 (a statement the solution does not prove) | `compare_statements` fails | `Challenge and solution theorem statement do not match: 'mathlib_triangleFree_maxDegreeSix_fiveColorable'` |
+| C. In the solution export, the proof of `mathlib_triangleFree_maxDegreeSix_fiveColorable` replaced by that of an unrelated closed theorem (`noConfusion_of_Nat.aux` from Lean's prelude) | every kernel rejects | Lean paranoid exit 1; lean4lean exit 134 (panic, abort); nanoda exit 101 (`assertion failed: self.def_eq(u, v)`); con-leche exit 1 (`type mismatch`); con-ron exit 1 (`type mismatch`); Lean default exit 1 |
 
 # 6. Externally reported results
 
@@ -141,7 +264,7 @@ output exists for this repository. A result reported later will be added verbati
 result. Comparator Live receives the challenge and the solution in a single HTTP request. A
 280,083-byte request containing a dummy challenge and solution was answered with
 `413 Payload Too Large` before any check started. The site then shows "No output generated".
-The full solution is 265,422 bytes, and a user submission of it produced that message. The R-000
+The full solution is 265,422 bytes. After submitting it, the user saw that message, which is consistent with this limit. The R-000
 solution of 86,760 bytes was accepted by the same site on 28 November 2026. The limit was not
 measured further. The compact solution (134,449 bytes) passes every local check of §5. Whether it
 fits the site's limit is not known.
@@ -234,7 +357,26 @@ To reproduce without any local cache, set `MATHLIB_CACHE_DIR` to an empty direct
 `lake exe cache get`. For Comparator Live, paste `Challenge.lean` as the challenge and
 `Playground/TriangleFreeSix_Compact.lean` as the solution.
 
-@@SECTION11@@
+# 11. Revisions and checksums
+
+| Item | Revision |
+|---|---|
+| Reed research repository `verification/` (frozen definitions) | `52b926ca24ffec9eb2cdbf0ac9c337755d5a3d0e` |
+| Lean | `0b77e12952ad39077d80d8bd6b66d601f225c321` (v4.37.0-rc1) |
+| Mathlib | `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
+| This repository, run A0 | `010435344faf03ec4cb54232772835717d21e976` |
+| This repository, run A | `e445603f54b7377a25ef3b7f651df779f351af97` |
+| This repository, release candidate | tag `v1.0.0-rc1` |
+
+Between run A's commit and the release candidate, the Lean sources, `Challenge.lean`,
+`Solution.lean`, both Playground files, `comparator.json` and the Lake configuration are
+unchanged (`git diff e445603 v1.0.0-rc1 -- '*.lean' comparator.json lakefile.toml
+lake-manifest.json lean-toolchain` is empty). The scripts changed in two ways. A Python
+bytecode file committed by mistake (`scripts/__pycache__/prune.cpython-313.pyc`) was removed and
+`__pycache__/` ignored. `scripts/make_compact.py` no longer writes bytecode. The other changes add this record, the README, the
+citation metadata, the module map and the evidence.
+
+`SHA256SUMS` at the repository root lists every tracked file except itself.
 
 # 12. Provenance of this record
 
@@ -247,4 +389,4 @@ the same day. No certificate, log or result has been written by hand or edited. 
 
 The original research folders were only read. An aggregate SHA-256 over their files was taken
 before and after the preparation of this repository (`evidence/local/reed-fingerprint.json`).
-@@FINGERPRINT@@
+The comparison after the preparation is recorded in the next revision.
