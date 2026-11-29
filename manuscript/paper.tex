@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\Delta}
+\title{Five-colouring triangle-free graphs of maximum degree six}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite triangle-free graph of maximum degree at most six admits a proper five-colouring. We choose two disjoint induced bipartite subgraphs of maximum total order and minimum total size. The vertices left outside them determine two forests of odd cycles. A third extremal choice makes a repeated contact with one cycle exclude contacts with other cycles on the same side. This reduces the choice of a fifth colour class to an independent transversal with four candidates per part and maximum degree at most two.
+\end{abstract}
+
+\section{Introduction}
+Reed conjectured that $\chi(G)\le\lceil(\Delta(G)+1+\omega(G))/2\rceil$ for every graph $G$~\cite{reed}. King asked explicitly whether five colours suffice for triangle-free graphs of maximum degree at most six~\cite{king}. We prove the following.
+\begin{theorem}\label{main}
+Every finite simple triangle-free graph of maximum degree at most six has a proper vertex-colouring with at most five colours.
+\end{theorem}
+For graphs with an edge and maximum degree exactly six this gives Reed's predicted bound. At maximum degree five the conjectured bound is four. Abrishami and Erfanian established Reed's bound for maximal triangle-free graphs of maximum degree below seven and verified bounded-order cases~\cite{ae}. Adding edges to obtain maximality can increase the maximum degree. Goedgebeur studied the minimum order of triangle-free six-chromatic graphs without the degree restriction~\cite{goed}. Kang and Rosenfeld obtained bounds for large maximum degree in their work on Vizing's problem~\cite{kr}.
+
+Our starting point is the odd-cycle exchange familiar from optimal partition arguments; see, for instance, Mozhan's component lemma as presented in~\cite{krs}. The difficulty here is to coordinate exchanges involving several omitted vertices. The proof separates preservation of occupied order from preservation of internal edge count. Only one exchange needs a bound on the number of surviving edges between cycles.
+
+\section{Two forests of odd cycles}
+Fix a graph as in Theorem~\ref{main}. Write $d_S(v)=|N(v)\cap S|$ and $e(S)=|E(G[S])|$. A pair $(A,B)$ consists of disjoint vertex sets inducing bipartite subgraphs, called its sides. Such pairs exist since both sets may be empty. Call it optimal if it maximizes $|A|+|B|$ and, subject to this, minimizes $e(A)+e(B)$. A vertex outside $A\cup B$ is a \emph{hole}. At maximum occupied order each hole has at least two neighbours on each side: a vertex with at most one neighbour in a bipartite graph can be added to it.
+
+\begin{lemma}\label{tight}
+If $(A,B)$ is optimal and a hole $h$ has exactly two neighbours in $A$, the component of $h$ in $G[A\cup\{h\}]$ is an induced odd cycle. Omitting any vertex of that cycle in place of $h$ gives another optimal pair.
+\end{lemma}
+\begin{proof}
+Put $U=A\cup\{h\}$. Suppose $(U-\{x\},B)$ is optimal and $d_U(x)=2$, initially with $x=h$. For each neighbour $y$ of $x$ in $U$, the set $U-\{y\}$ is bipartite: start with $U-\{x,y\}$ and add $x$, which has at most one remaining neighbour. Minimality of cost gives $d_U(y)\le d_U(x)$ by comparing the two deletions. Maximality of order gives $d_U(y)\ge2$, since otherwise $y$ could be restored. Thus equality and optimality propagate along every path from $h$. Its component is connected and 2-regular, hence a cycle. It is odd since otherwise all of $U$ would be bipartite. Triangle-freeness gives length at least five.
+\end{proof}
+
+\begin{lemma}\label{forest}
+For every optimal pair, some holes can be assigned to $A$ or $B$, one recorded induced odd cycle per assigned hole. We call the vertices of a recorded cycle its sites and an edge joining two recorded cycles on the same side a bridge. On each side a cycle consists of its assigned hole and an entire component of the original side. All cycles are vertex-disjoint. Between cycles on the same side there is at most one edge per pair, and contracting each cycle in the subgraph induced by their union gives a forest after loops are discarded. There are no edges on a side between its recorded union and its remaining original components. Unassigned holes are independent and miss all recorded cycles.
+\end{lemma}
+\begin{proof}
+Call a hole tight on a side if it has two neighbours there. Process the initially tight holes first. Assign each to a tight side containing at most one earlier assigned neighbour among its entrants (the assigned holes). Indeed, a hole with two hole neighbours is tight on both sides, and no hole has three hole neighbours. By Lemma~\ref{tight} the new hole closes a whole path component of its side and has no other original neighbours there.
+
+Two distinct tight holes cannot close the same path: both see its two ends and hence are nonadjacent by triangle-freeness. Delete one end and insert both holes, each joined only to the remaining end on this side. This increases occupied order. Thus the recorded paths on either side are distinct; the only edges between their cycles are between entrants. Each new cycle attaches to at most one predecessor.
+
+During the remainder of the construction maintain the asserted forest and separation from untouched components. Omitting one site on each recorded cycle preserves occupied order and bipartiteness: colour the remaining paths along each tree, flipping the colours of a path when necessary to respect its edge to its parent. If every edge between cycles has an omitted end, the placement also preserves cost. Each cycle contributes its length minus two internal edges, as in the original position. Call this a covered placement. Any one site can be prescribed in such a placement by rooting its tree there and making each nonroot cycle omit the endpoint of its parent edge on that cycle.
+
+An unassigned hole $r$ now has three neighbours on each original side and no hole neighbours. Suppose it sees a site $v$ on a recorded $A$-cycle. Keep $B$ fixed and make a covered placement on $A$ omitting $v$. The hole $r$ now sees three vertices of $B$ and the hole $v$, so it has exactly two occupied neighbours on $A$. By Lemma~\ref{tight} it closes a path component. This component is either untouched or a recorded path in its current position. In the second case let $z$ be that cycle's current omission. Both $r$ and $z$ see the path ends and are nonadjacent. Delete one end and insert both vertices. On the path both attach only to the remaining end. Outside it $r$ has no occupied contact, and $z$ sees at most one vertex in each other component: these components are the other punctured cycles and untouched components of a covered placement. Flipping their bipartitions makes the insertion feasible, contradicting maximum order.
+
+The new path is therefore an untouched original component, and we assign $r$ to $A$. Its two ends and $v$ exhaust the original $A$-neighbours of $r$: $v$ is an original vertex because $r$ misses all initial holes. Thus the new cycle attaches only by $rv$, and has no edge to any remaining untouched component. Earlier cycles missed its path by the separation invariant. The same argument applies on $B$. Each step assigns one more hole. At termination every remaining hole misses every recorded cycle; such holes were already independent.
+\end{proof}
+
+\section{The third extremal choice}
+Among all optimal pairs choose one maximizing
+\[
+ |\{v\in A:d_A(v)\ge3\}|+|\{v\in B:d_B(v)\ge3\}|.
+\]
+Call the vertices counted here high. Fix the families from Lemma~\ref{forest}. The \emph{span} of a side is its original set together with its entrants. An originally high vertex and all its neighbours in its original side lie in untouched components, since each recorded puncture is a whole path component.
+
+\begin{lemma}\label{private}
+A site on a recorded cycle meets at most two opposite cycles. If it has two neighbours on one opposite cycle, it has none on any other opposite cycle.
+\end{lemma}
+\begin{proof}
+Omit the site $s$ and one neighbour on each opposite cycle it meets. This is a maximum-order placement, even when a bridge survives. The four occupied neighbours required of every hole leave room for at most two omitted neighbours.
+
+Suppose $s$ on the $A$ side sees $a,b$ on a $B$-cycle $C$ and $d$ on another $B$-cycle $D$, with $a\ne b$. Its own cycle uses two neighbours, so the $B$-span contains at most four. Omit $s,a,d$, with arbitrary omissions elsewhere. If there is no fourth contact on the recorded union, then each occupied component meeting that union contains at most one contact, namely $b$. All untouched components together contain at most one other contact. Their separation permits their bipartitions to be flipped independently, so $s$ could be added. This contradicts maximum order. A fourth contact $w$ therefore lies on $C$ or $D$ by the first assertion.
+
+Now cover all bridges on the $A$ side while omitting $s$. On the $B$ side omit $a,d$ leaving at most one uncovered bridge. If $C,D$ belong to the same tree, cut an edge of their unique connecting path, root the two pieces at $C,D$, and cover parent edges as before. Distinct trees allow both roots without a cut. Thus internal cost has risen by at most one edge.
+
+Also delete $b$ and insert $s$ on the $B$ side. All four contacts are pairwise nonadjacent, so deleting $b$ removes both its cycle edges. Inserting $s$ adds only $sw$ and preserves bipartiteness. The pair has the original order and at most the original cost, hence is optimal. Both cycle neighbours of $w$ survived, and $s$ is now a third neighbour. Previously $w$ was an entrant or belonged to an original path component, so it was not high on $B$. Every originally high vertex retains its original same-side neighbours. This contradicts the third extremal choice.
+\end{proof}
+
+\section{Choosing the fifth colour class}
+We include the degree-two case of Haxell's independent transversal theorem~\cite{haxell}. We specialize the augmenting argument of King~\cite{kingit}; see also Graf and Haxell~\cite{gh} for the domination alternative.
+
+\begin{lemma}\label{it}
+If the vertices of a finite graph of maximum degree at most two are partitioned into sets of four, there is an independent set meeting every part exactly once.
+\end{lemma}
+\begin{proof}
+Take a minimal counterexample in the number of parts, fix a missing part $U$, and consider all independent transversals $R$ of the remaining parts. This family is nonempty. Construct vertices $x_i$ and nonempty sets $Y_i$ as follows. At stage $i$ keep all transversals satisfying $N(x_j)\cap R=Y_j$ for $j<i$. Write $Y=\bigcup_{j<i}Y_j$. Choose $x_i$ in $U$ or a part represented in $Y$, avoiding all neighbours of the earlier $x_j$ and of $Y$. Such a vertex exists: the region has $4(1+|Y|)$ vertices, since a retained transversal contains $Y$, and at most $2(i-1+|Y|)$ vertices see the forbidden set. Inductively the $Y_j$ are disjoint and nonempty.
+
+Among the retained transversals minimize $|N(x_i)\cap R|$ and take this intersection for $Y_i$. It misses $Y$. Suppose $Y_i$ is empty. If $x_i\in U$, adjoining $x_i$ finishes the transversal. In the other case its part is represented by $y\in Y_j$ for a unique $j<i$. Replace $y$ by $x_i$. They differ since $y$ sees $x_j$. This is an independent transversal that satisfied every requirement before stage $j$: $x_i$ misses all earlier $x_\ell$ and $y$ belongs to no earlier $Y_\ell$. It gives one fewer neighbour of $x_j$, contradicting the minimum at stage $j$. Thus $Y_i$ is nonempty and the minimizing transversal remains available at the next stage. After each stage a retained transversal contains every marked vertex, so distinct marked vertices represent distinct parts. This would mark a new part indefinitely.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On each recorded cycle take the endpoints of two disjoint edges of its original puncture, a path on at least four vertices. Make these four sites a part and retain only edges between different parts. Distinct original punctures on the same side are anticomplete. By Lemma~\ref{private}, a site seeing two opposite parts has at most two neighbours in their union. A site seeing only one opposite part misses at least one end of each of its two edges, by triangle-freeness. Lemma~\ref{it} therefore selects independent omissions on all cycles. Give them and the unassigned holes colour five. Each remaining side is bipartite by Lemma~\ref{forest} and the forest flipping argument. Using disjoint pairs of colours on the two sides completes the colouring.
+\end{proof}
+
+\paragraph{Formal verification and scope.}
+The accompanying Lean development proves Theorem~\ref{main} also in Mathlib's vocabulary of clique-freeness, degree and chromatic number. The supplement identifies the proof of each lemma and gives independent kernel replay instructions. The theorem concerns ordinary vertex-colouring. The selected omissions can leave edges between punctures; the proof requires no assertion that an independent set of holes is reachable by cost-preserving rotations.
+
+\paragraph{Contributions and use of AI.}
+Ga\"el Meloux initiated the research project and directed attention to the general cycle-forest reduction, global optimality, falsification and independent checking. AI systems developed the mathematical argument, sought counterexamples and wrote the Lean formalization. A separate Claude audit examined the proof and checked its formal statement. OpenAI Codex prepared this manuscript and its literature survey. Kernel checks concern formal proof terms. Human mathematical review, approval of the final text and responsibility for a submission remain to be established.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

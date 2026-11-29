@@ -1,0 +1,32 @@
+name = "FiveColouringTriangleFree"
+defaultTargets = ["TriangleFree", "Challenge", "Solution", "Compact"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+# The 20-module development, byte-identical to the research sources (R142 + 18 proof modules
+# + MathlibStatement, which restates the theorem in Mathlib vocabulary).
+[[lean_lib]]
+name = "TriangleFree"
+srcDir = "Formalization"
+roots = ["R142", "CompetingClosures", "OneSide", "OrbitRank", "SmallHoles", "ForestReduction",
+         "ForestHigh", "ForestColour", "ForestPlacement", "TertiaryOpt", "ForestSites",
+         "ForestCovers", "ForestCost", "BranchExchange", "DominationCount",
+         "TransversalCriterion", "TertiaryColour", "TertiaryReduction", "TriangleFreeSix",
+         "MathlibStatement"]
+
+# Comparator modules: Challenge.lean (Mathlib-only statement, `sorry`) and Solution.lean
+# (byte-identical to Playground/TriangleFreeSix_Playground.lean).
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# Compact single-file solution for Comparator Live's request-size limit.
+[[lean_lib]]
+name = "Compact"
+srcDir = "Playground"
+roots = ["TriangleFreeSix_Compact"]

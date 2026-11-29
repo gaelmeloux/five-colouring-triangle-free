@@ -1,0 +1,9 @@
+/.lake/
+/out/
+*.olean
+.DS_Store
+/manuscript/*.aux
+/manuscript/*.log
+/manuscript/*.bbl
+/manuscript/*.blg
+/manuscript/*.out

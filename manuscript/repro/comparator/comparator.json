@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["mathlib_triangleFree_maxDegreeSix_fiveColorable",
+                    "mathlib_triangleFree_maxDegreeSix_chromaticNumber_le"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

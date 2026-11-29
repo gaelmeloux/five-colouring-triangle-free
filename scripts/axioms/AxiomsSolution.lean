@@ -1,0 +1,4 @@
+import Solution
+#print axioms mathlib_triangleFree_maxDegreeSix_fiveColorable
+#print axioms mathlib_triangleFree_maxDegreeSix_chromaticNumber_le
+#print axioms ClosureResearch.triangleFreeFiveGoal
