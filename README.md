@@ -25,7 +25,7 @@ Both statements use only Mathlib definitions. [`Challenge.lean`](Challenge.lean)
 |---|---|---|
 | Build, axiom audit, Comparator's `compare_statements` and `check_axioms`, six kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default), on the full and the compact solution | Locally, from a fresh clone (`scripts/replay.sh`) | accepted |
 | Negative controls: challenge as its own solution, degree bound weakened to 7, tampered proof term | Locally (`scripts/negative-controls.sh`) | all rejected |
-| `lake comparator --paranoid` in its bubblewrap sandbox | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), activated after the `v1.0.0-rc1` tag | see the Actions tab; not yet recorded |
+| `lake comparator --paranoid` in its bubblewrap sandbox | GitHub Actions, Linux ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), run 46289059839; evidence in [`certification/evidence/ci/`](certification/evidence/ci/run-46289059839/README.md) | accepted (`sandboxed: true`); replay and negative controls also pass on Linux, with exports byte-identical to macOS |
 | Comparator Live | Not recorded. The full solution exceeds the site's request-size limit; see [`certification/evidence/external/`](certification/evidence/external/README.md) | — |
 
 [`certification/CERTIFICATION.md`](certification/CERTIFICATION.md) ([PDF](certification/CERTIFICATION.pdf)) states the exact scope and limitations. It separates the results reproduced here from those reported externally (none at present) and from earlier runs.

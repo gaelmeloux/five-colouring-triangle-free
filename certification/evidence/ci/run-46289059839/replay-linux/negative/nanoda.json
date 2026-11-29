@@ -1,0 +1,1 @@
+{"use_stdin": false, "export_file_path": "/home/runner/work/five-colouring-triangle-free/five-colouring-triangle-free/out/negative/Solution-tampered.ndjson", "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"], "unpermitted_axiom_hard_error": false, "num_threads": 4, "nat_extension": true, "string_extension": true}

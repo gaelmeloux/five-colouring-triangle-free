@@ -18,7 +18,7 @@ challenge `Challenge.lean`, which defines nothing. They depend only on `propext`
 | Build, axioms, statement comparison, six kernels, negative controls, on the full and the compact solution | **Independently reproduced.** Run for this record from fresh clones, on the machine described in §4 | §5, `evidence/local/` |
 | Comparator Live (`lake comparator` in its sandbox, hosted) | **None reported.** The full solution exceeds the site's request-size limit. No result exists for the compact one | §6, `evidence/external/` |
 | Earlier replays of the same proof (33-module project replay, independent audit) | **Historical.** Earlier runs, archived, not re-executed for this record | §7, `evidence/historical/` |
-| `lake comparator --paranoid` sandboxed by bubblewrap on GitHub Actions | **Not run.** The workflow is stored inactive in `ci/github-actions-ci.yml` | §8 |
+| `lake comparator --paranoid` sandboxed by bubblewrap, replay and negative controls on Linux | **Run on GitHub Actions** (run 46289059839, commit `4c0a139`, same Lean sources as the release candidate): accepted, all jobs successful. Executed on GitHub's runners, not on the machine of §4 | §8, `evidence/ci/` |
 
 This record certifies a formal statement. It does not certify the manuscript's prose, any
 claim of priority or novelty, or that the formal statement captures the informal theorem.
@@ -307,9 +307,26 @@ fits the site's limit is not known.
 
 **Activated after the release-candidate tag.** The tag `v1.0.0-rc1` was pushed with the workflow
 stored in `ci/`, because the pushing token then lacked the `workflow` scope. After that scope was
-granted, the identical file was copied to `.github/workflows/ci.yml` in a later commit on `main`.
-GitHub Actions results, once available, will be recorded in `evidence/ci/` with their run
-identifiers. No CI result is part of this revision.
+granted, the identical file was copied to `.github/workflows/ci.yml` in commit
+`4c0a13943851940844d8a503b7e5ff634e94d7e7` on `main`. That commit changes only the workflow
+location, the README, this record and `SHA256SUMS`. Its Lean sources, challenge, solutions and
+Lake configuration are those of the release candidate.
+
+**Run 46289059839** (29 November 2026, 17:20–17:32 UTC, GitHub-hosted `ubuntu-24.04`, Linux
+x86_64): all four jobs succeeded. The archived artifacts and logs are in
+`evidence/ci/run-46289059839/`.
+
+| Job | Result |
+|---|---|
+| `checksums` | `sha256sum -c SHA256SUMS` and `check_sources.py`: success |
+| `replay` | `replay.sh` and `negative-controls.sh` on Linux: every step as in §5, negative controls rejected |
+| `comparator` | `lake comparator --paranoid --json` with `"sandboxed": true`. `resolve_dependencies`, both builds (18,293 jobs for the solution), both exports, `compare_statements`, `check_axioms` and the six kernels all `success`. lean4lean "checked 8037 declarations"; con-leche and con-ron "accepted 8040 declarations (--verified)". `"judgement": "accepted"` |
+| `manuscript` | the manuscript and this record built with Tectonic 0.17.0 |
+
+The three exports produced on Linux are byte-identical to those of the local macOS runs A and B
+(same SHA-256 as in §5.1). This run was executed by GitHub's infrastructure, not on the machine
+of §4. Its logs come from GitHub and were downloaded with `gh`. They were not produced by the
+local reproduction, but they can be cross-checked against it: the export digests match.
 
 # 9. Scope and limitations
 
@@ -325,8 +342,10 @@ identifiers. No CI result is part of this revision.
 3. **No sandbox.** The local runs in §5 executed Lake's comparison code and the kernels
    directly. The bubblewrap sandbox protects against a malicious solution build and does not
    change the verdict on these inputs. The solution source was read in full before it was
-   run, and it is the project's own proof. No sandboxed run exists (§6, §8).
-4. **One machine.** §5 ran on one Apple-silicon Mac. Linux has not been tested. Run A reused
+   run, and it is the project's own proof. The sandboxed `lake comparator --paranoid` ran on
+   GitHub Actions (§8) and accepted the solution.
+4. **One machine locally.** §5 ran on one Apple-silicon Mac. The CI run of §8 repeated the replay on
+   Linux x86_64 with byte-identical exports. Run A reused
    Mathlib archives already present in the user-level Mathlib cache, which Mathlib addresses
    by hash. Run B repeated the check with an empty Mathlib cache, downloading every archive.
 5. **Independence of the kernels.** The six kernels share the exporter, its export and the

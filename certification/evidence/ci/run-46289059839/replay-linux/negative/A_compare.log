@@ -1,0 +1,4 @@
+challenge constants: 3791
+solution constants:  3791
+compare_statements: success
+check_axioms: FAILURE: Illegal axiom detected: 'sorryAx'

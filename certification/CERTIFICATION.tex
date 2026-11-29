@@ -172,10 +172,11 @@ audit) & \textbf{Historical.} Earlier runs, archived, not re-executed
 for this record & §7,
 \texttt{evidence/\allowbreak{}historical/\allowbreak{}} \\
 \texttt{lake comparator -\allowbreak{}-\allowbreak{}paranoid} sandboxed
-by bubblewrap on GitHub Actions & \textbf{Not run.} The workflow is
-stored inactive in
-\texttt{ci/\allowbreak{}github-\allowbreak{}actions-\allowbreak{}ci.\allowbreak{}yml}
-& §8 \\
+by bubblewrap, replay and negative controls on Linux & \textbf{Run on
+GitHub Actions} (run 46289059839, commit \texttt{4c0a139}, same Lean
+sources as the release candidate): accepted, all jobs successful.
+Executed on GitHub\textquotesingle s runners, not on the machine of §4 &
+§8, \texttt{evidence/\allowbreak{}ci/\allowbreak{}} \\
 \end{longtable}
 }
 
@@ -833,10 +834,59 @@ with the workflow stored in \texttt{ci/\allowbreak{}}, because the
 pushing token then lacked the \texttt{workflow} scope. After that scope
 was granted, the identical file was copied to
 \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}
-in a later commit on \texttt{main}. GitHub Actions results, once
-available, will be recorded in
-\texttt{evidence/\allowbreak{}ci/\allowbreak{}} with their run
-identifiers. No CI result is part of this revision.
+in commit
+\texttt{4c0a1394\allowbreak{}38519408\allowbreak{}44d8a503\allowbreak{}b7e5ff63\allowbreak{}4e94d7e7\allowbreak{}}
+on \texttt{main}. That commit changes only the workflow location, the
+README, this record and \texttt{SHA256SUMS}. Its Lean sources,
+challenge, solutions and Lake configuration are those of the release
+candidate.
+
+\textbf{Run 46289059839} (29 November 2026, 17:20--17:32 UTC,
+GitHub-hosted \texttt{ubuntu-\allowbreak{}24.\allowbreak{}04}, Linux
+x86\_64): all four jobs succeeded. The archived artifacts and logs are
+in
+\texttt{evidence/\allowbreak{}ci/\allowbreak{}run-\allowbreak{}46289059839/\allowbreak{}}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Job
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{checksums} & \texttt{sha256sum -\allowbreak{}c SHA256SUMS} and
+\texttt{check\_\allowbreak{}sources.\allowbreak{}py}: success \\
+\texttt{replay} & \texttt{replay.\allowbreak{}sh} and
+\texttt{negative-\allowbreak{}controls.\allowbreak{}sh} on Linux: every
+step as in §5, negative controls rejected \\
+\texttt{comparator} &
+\texttt{lake comparator -\allowbreak{}-\allowbreak{}paranoid -\allowbreak{}-\allowbreak{}json}
+with \texttt{"sandboxed": true}.
+\texttt{resolve\_\allowbreak{}dependencies}, both builds (18,293 jobs
+for the solution), both exports,
+\texttt{compare\_\allowbreak{}statements},
+\texttt{check\_\allowbreak{}axioms} and the six kernels all
+\texttt{success}. lean4lean "checked 8037 declarations"; con-leche and
+con-ron "accepted 8040 declarations (-\/-verified)".
+\texttt{"judgement": "accepted"} \\
+\texttt{manuscript} & the manuscript and this record built with Tectonic
+0.17.0 \\
+\end{longtable}
+}
+
+The three exports produced on Linux are byte-identical to those of the
+local macOS runs A and B (same SHA-256 as in §5.1). This run was
+executed by GitHub\textquotesingle s infrastructure, not on the machine
+of §4. Its logs come from GitHub and were downloaded with \texttt{gh}.
+They were not produced by the local reproduction, but they can be
+cross-checked against it: the export digests match.
 
 \section{9. Scope and limitations}\label{scope-and-limitations}
 
@@ -865,10 +915,13 @@ identifiers. No CI result is part of this revision.
   bubblewrap sandbox protects against a malicious solution build and
   does not change the verdict on these inputs. The solution source was
   read in full before it was run, and it is the
-  project\textquotesingle s own proof. No sandboxed run exists (§6, §8).
+  project\textquotesingle s own proof. The sandboxed
+  \texttt{lake comparator -\allowbreak{}-\allowbreak{}paranoid} ran on
+  GitHub Actions (§8) and accepted the solution.
 \item
-  \textbf{One machine.} §5 ran on one Apple-silicon Mac. Linux has not
-  been tested. Run A reused Mathlib archives already present in the
+  \textbf{One machine locally.} §5 ran on one Apple-silicon Mac. The CI
+  run of §8 repeated the replay on Linux x86\_64 with byte-identical
+  exports. Run A reused Mathlib archives already present in the
   user-level Mathlib cache, which Mathlib addresses by hash. Run B
   repeated the check with an empty Mathlib cache, downloading every
   archive.

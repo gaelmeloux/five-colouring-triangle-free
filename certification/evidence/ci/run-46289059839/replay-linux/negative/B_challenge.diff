@@ -1,0 +1,4 @@
+21c21
+<     (htri : G.CliqueFree 3) (hdeg : ∀ v, G.degree v ≤ 6) : G.Colorable 5 := by
+---
+>     (htri : G.CliqueFree 3) (hdeg : ∀ v, G.degree v ≤ 7) : G.Colorable 5 := by

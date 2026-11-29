@@ -1,0 +1,20 @@
+lean-toolchain: leanprover/lean4:v4.37.0-rc1
+lean --version: Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+lean githash:   0b77e12952ad39077d80d8bd6b66d601f225c321
+lake --version: Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+uname:          Linux 7.0.0-1020-azure x86_64
+
+sha256 of the checker binaries (/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin):
+d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490  lean
+2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429  lake
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  leanexport
+437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0  leanchecker
+7a2b8415adf629cc55e4de86243ba0b5198e9af75b3181491363c1d18cd622f1  leanchecker-paranoid
+baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97  lean4lean
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  nanoda_bin
+8fff3f055d032b66d5262cb6db4fb916328b4931a98634630f7481b1e3449308  con-leche
+e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9  con-ron
+
+self-reported versions:
+  leanexport: {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
+  nanoda_bin: nanoda_bin 0.4.31

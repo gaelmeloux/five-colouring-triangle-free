@@ -1,0 +1,5 @@
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 2.6s
+con-leche: stats: check pool: 2.615s wall, 2 workers, 8041 records, busy 5.215s (99.7%); tail 0.002s after the last start, 2 busy then, 0.001s worker-time in it (30.6%)
+con-leche: stats: slowest checks: 0.106s theorem _private.Solution.0.ClosureResearch.searchDomination._unary (#6715); 0.080s theorem ClosureResearch.forestReduction._proof_1_8 (#6581); 0.061s theorem ClosureResearch.forestReduction._proof_1_9 (#6582); 0.057s theorem ReedR000.tight_component._proof_1_7 (#6413); 0.046s theorem _private.Init.Grind.Ring.Basic.0.Lean.Grind.Ring.intCast_nat_sub._proof_1_2 (#5519)
+con-leche: stats: peak RSS 0.11 GiB

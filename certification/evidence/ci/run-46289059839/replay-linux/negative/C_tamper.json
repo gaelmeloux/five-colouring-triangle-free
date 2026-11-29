@@ -1,0 +1,22 @@
+{
+ "tampered": "mathlib_triangleFree_maxDegreeSix_fiveColorable",
+ "original_record": {
+  "all": [
+   48200
+  ],
+  "levelParams": [],
+  "name": 48200,
+  "type": 671965,
+  "value": 672433
+ },
+ "new_record": {
+  "all": [
+   48200
+  ],
+  "levelParams": [],
+  "name": 48200,
+  "type": 671965,
+  "value": 2037
+ },
+ "donor": "_private.Init.Prelude.0.noConfusion_of_Nat.aux"
+}
