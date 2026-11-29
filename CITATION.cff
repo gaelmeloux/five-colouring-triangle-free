@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization or its certification evidence, please cite it as below.
+  The mathematical content, the Lean formalization and the text were produced with AI systems
+  (see manuscript/README.md, "Scientific and editorial status"). The person listed below
+  initiated the project and circulates it. They are not an author of the results.
+title: "Five-colouring triangle-free graphs of maximum degree at most six: Lean formalization and certification package"
+version: 1.0.0-rc1
+date-released: 2026-11-29
+type: software
+authors:
+  - given-names: Gaël
+    family-names: Meloux
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - graph colouring
+  - triangle-free graphs
+  - maximum degree
+  - Reed's conjecture
+  - Lean 4
+  - Mathlib
+  - formal verification
+abstract: >-
+  Lean 4 / Mathlib proof that every finite simple triangle-free graph of maximum degree at most
+  six is 5-colourable, stated with Mathlib's own definitions
+  (mathlib_triangleFree_maxDegreeSix_fiveColorable, mathlib_triangleFree_maxDegreeSix_chromaticNumber_le),
+  with the Comparator challenge, the replay scripts and the certification evidence.
+preferred-citation:
+  type: unpublished
+  title: "Five-colouring triangle-free graphs of maximum degree six"
+  authors:
+    - given-names: Gaël
+      family-names: Meloux
+  year: 2026
+  notes: "Private draft of 29 November 2026; byline open pending an accountable human author and independent review; not for citation."

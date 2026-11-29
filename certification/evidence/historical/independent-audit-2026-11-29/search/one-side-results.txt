@@ -1,0 +1,29 @@
+{
+ "exhaustive_connected_triangle_free": {
+  "5": 6,
+  "6": 19,
+  "7": 59,
+  "8": 267,
+  "9": 1380,
+  "10": 9832
+ },
+ "random": {
+  "orders": [
+   12,
+   14
+  ],
+  "per_order": 200
+ },
+ "stats": {
+  "graphs": 14872,
+  "nonbipartite": 9820,
+  "tight": 195544,
+  "rotations": 1066376,
+  "orbits": 25607,
+  "T2pairs": 4478,
+  "T3": 210454,
+  "T4pairs": 203898,
+  "cycle_family_graphs": 2909
+ },
+ "failures": 0
+}

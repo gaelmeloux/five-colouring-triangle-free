@@ -1,0 +1,35 @@
+leanchecker OK R142
+leanchecker OK CompetingClosures
+leanchecker OK OneSide
+leanchecker OK OrbitRank
+leanchecker OK SmallHoles
+leanchecker OK ForestReduction
+leanchecker OK ForestHigh
+leanchecker OK ForestColour
+leanchecker OK ForestPlacement
+leanchecker OK TertiaryOpt
+leanchecker OK ForestSites
+leanchecker OK ForestCovers
+leanchecker OK ForestCost
+leanchecker OK BranchExchange
+leanchecker OK DominationCount
+leanchecker OK TransversalCriterion
+leanchecker OK TertiaryColour
+leanchecker OK TertiaryReduction
+leanchecker OK TriangleFreeSix
+leanchecker OK MathlibStatement
+export bytes  41176062
+3
+axiom-like lines: 3
+{"axiom":{"isUnsafe":false,"levelParams":[2],"name":1387,"type":13178}}
+
+{"axiom":{"isUnsafe":false,"levelParams":[],"name":278,"type":1261}}
+
+{"axiom":{"isUnsafe":false,"levelParams":[2],"name":2124,"type":17890}}
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8776 declarations with no errors
+KERNEL-DONE

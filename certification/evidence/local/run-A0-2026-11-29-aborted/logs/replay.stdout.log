@@ -1,0 +1,165 @@
+
+== 1. pins
+  mathlib            31ce06eaadf4a200c0e1407c5f10953cf606b8f8 clean
+  plausible          0d8633efc105d6b15b59a8103614ae0291ee8827 clean
+  LeanSearchClient   146200e1ecbf7397e361475b5c0905adc5fe0670 clean
+  importGraph        cf947504529b8e2ee114e852133d13e4ac923e9b clean
+  proofwidgets       197b8bdfd8bbfea6dff6ac04170a710b231c3aaa clean
+  aesop              637fdbb8689a3387a82568b07355231f892144d7 clean
+  Qq                 ad0c9f87cfe7b41b93446472004724a1646a22f4 clean
+  batteries          87486d547af639cb39c01f0d2f8025aa47d7dde1 clean
+  Cli                c830de39b67d5d447d854a4e390fff9bb0a9c897 clean
+lean-toolchain: leanprover/lean4:v4.37.0-rc1
+lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+lean githash:   0b77e12952ad39077d80d8bd6b66d601f225c321
+lake --version: Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+uname:          Darwin 27.2.0 arm64
+
+sha256 of the checker binaries (/Users/gaelmeloux/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin):
+c7da4c1b7adf0834e19aff92bf06da80172405a93f54964b4abbe820366a96de  lean
+a623e36bff59ad0b3df78fbce7bb282176e91fd0d6df6de75b8dd4b83caf9d3c  lake
+748692e11022c0d73fc0d206631b47520efae6de8cd883c4f4f3ce86b592cd17  leanexport
+126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00  leanchecker
+7e0f8d1ac8cf1f7afc4ba4aac995d3a4ee1dc4d3bc5652ee935c9f5d1672b53a  leanchecker-paranoid
+5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea  lean4lean
+f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778  nanoda_bin
+b45954719eb53f78de8d475f69fda7a26e1fd183e517190302c631f0ff7c91b2  con-leche
+4208f2d49ee6dffabb2d4cc7fd90814ca14b7fda0a35e5c4710f717b511924fa  con-ron
+
+self-reported versions:
+  leanexport: {"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
+  nanoda_bin: nanoda_bin 0.4.31
+
+== 2. source identities
+1. Solution.lean vs Playground/TriangleFreeSix_Playground.lean
+  ok    byte-identical (sha256 8f2bf13df9f57d353ce29c772ebe9e9947576e48479e0075acf8f65f4db7150a)
+2. Formalization modules vs the original kernel report
+  ok    Formalization/R142.lean: = manuscript/repro/src, sha256 2bedcade34dbc4c4… recorded in orbit-kernel.json
+  ok    Formalization/CompetingClosures.lean: = manuscript/repro/src, sha256 304237898bac938f… recorded in orbit-kernel.json
+  ok    Formalization/OneSide.lean: = manuscript/repro/src, sha256 6ca488cd49c7cfff… recorded in orbit-kernel.json
+  ok    Formalization/OrbitRank.lean: = manuscript/repro/src, sha256 4333577855facbc6… recorded in orbit-kernel.json
+  ok    Formalization/SmallHoles.lean: = manuscript/repro/src, sha256 fa4d256505ff7432… recorded in orbit-kernel.json
+  ok    Formalization/ForestReduction.lean: = manuscript/repro/src, sha256 e9ebb562d93c9f2b… recorded in orbit-kernel.json
+  ok    Formalization/ForestHigh.lean: = manuscript/repro/src, sha256 5fd0044f57ad8a4b… recorded in orbit-kernel.json
+  ok    Formalization/ForestColour.lean: = manuscript/repro/src, sha256 0b92b91092f0ac2e… recorded in orbit-kernel.json
+  ok    Formalization/ForestPlacement.lean: = manuscript/repro/src, sha256 b7ef277e1c74fd31… recorded in orbit-kernel.json
+  ok    Formalization/TertiaryOpt.lean: = manuscript/repro/src, sha256 593c04f5e74c6b75… recorded in orbit-kernel.json
+  ok    Formalization/ForestSites.lean: = manuscript/repro/src, sha256 d678e3a1136a06a1… recorded in orbit-kernel.json
+  ok    Formalization/ForestCovers.lean: = manuscript/repro/src, sha256 d4f18c743f5c97d2… recorded in orbit-kernel.json
+  ok    Formalization/ForestCost.lean: = manuscript/repro/src, sha256 3cc5a5b5fc5d10a3… recorded in orbit-kernel.json
+  ok    Formalization/BranchExchange.lean: = manuscript/repro/src, sha256 d86da6f423f944bc… recorded in orbit-kernel.json
+  ok    Formalization/DominationCount.lean: = manuscript/repro/src, sha256 9a8c6e148f8de6e6… recorded in orbit-kernel.json
+  ok    Formalization/TransversalCriterion.lean: = manuscript/repro/src, sha256 00f26a39d89ddad8… recorded in orbit-kernel.json
+  ok    Formalization/TertiaryColour.lean: = manuscript/repro/src, sha256 8b58b09d7a91d7b8… recorded in orbit-kernel.json
+  ok    Formalization/TertiaryReduction.lean: = manuscript/repro/src, sha256 32ef5237b02e1973… recorded in orbit-kernel.json
+  ok    Formalization/TriangleFreeSix.lean: = manuscript/repro/src, sha256 f49fd83ee4adf10c… recorded in orbit-kernel.json
+  ok    Formalization/MathlibStatement.lean: = manuscript/repro/src, sha256 35b536c0bad766e6… recorded in orbit-kernel.json
+3. Playground = modules concatenated (code only)
+  ok    Playground ends with the three #print axioms commands
+  ok    Playground code = import Mathlib + 20 modules (4729 code lines)
+4. Challenge.lean
+  ok    imports only Mathlib (['Mathlib'])
+  ok    declares exactly two theorems and nothing else (['theorem', 'theorem'])
+  ok    exactly two `sorry` outside comments
+  ok    mathlib_triangleFree_maxDegreeSix_fiveColorable: statement identical to MathlibStatement.lean
+  ok    mathlib_triangleFree_maxDegreeSix_fiveColorable: proof is `sorry`
+  ok    mathlib_triangleFree_maxDegreeSix_chromaticNumber_le: statement identical to MathlibStatement.lean
+  ok    mathlib_triangleFree_maxDegreeSix_chromaticNumber_le: proof is `sorry`
+5. frozen definitions and the original target
+  ok    ReedResearch.NoTriangle: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.NoFourCycle: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.neighborsIn: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.deg: R142.lean = reference/LeanWebDownload.lean
+  ok    ReedResearch.ColorableOn: R142.lean = reference/LeanWebDownload.lean
+  ok    reference/Obstruction.lean has the recorded sha256 cfca53e0…
+  ok    ClosureResearch.triangleFreeFiveGoal states Transition.TriangleFreeFiveGoal (up to bound-variable names)
+6. forbidden tokens outside comments
+  ok    Solution.lean: none
+  ok    Playground/TriangleFreeSix_Compact.lean: none
+  ok    Formalization/R142.lean: none
+  ok    Formalization/CompetingClosures.lean: none
+  ok    Formalization/OneSide.lean: none
+  ok    Formalization/OrbitRank.lean: none
+  ok    Formalization/SmallHoles.lean: none
+  ok    Formalization/ForestReduction.lean: none
+  ok    Formalization/ForestHigh.lean: none
+  ok    Formalization/ForestColour.lean: none
+  ok    Formalization/ForestPlacement.lean: none
+  ok    Formalization/TertiaryOpt.lean: none
+  ok    Formalization/ForestSites.lean: none
+  ok    Formalization/ForestCovers.lean: none
+  ok    Formalization/ForestCost.lean: none
+  ok    Formalization/BranchExchange.lean: none
+  ok    Formalization/DominationCount.lean: none
+  ok    Formalization/TransversalCriterion.lean: none
+  ok    Formalization/TertiaryColour.lean: none
+  ok    Formalization/TertiaryReduction.lean: none
+  ok    Formalization/TriangleFreeSix.lean: none
+  ok    Formalization/MathlibStatement.lean: none
+
+all source checks passed
+
+== 3. lake build
+warning: Formalization/TransversalCriterion.lean: imports `Mathlib.Combinatorics.SimpleGraph.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Formalization/TransversalCriterion.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18343 jobs).
+  sorry warnings (Challenge.lean only): 2
+
+== 4. axioms and original target
+--- AxiomsFormalization
+'mathlib_triangleFree_maxDegreeSix_fiveColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mathlib_triangleFree_maxDegreeSix_chromaticNumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureResearch.triangleFreeFiveGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- AxiomsSolution
+'mathlib_triangleFree_maxDegreeSix_fiveColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mathlib_triangleFree_maxDegreeSix_chromaticNumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureResearch.triangleFreeFiveGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- AxiomsCompact
+'mathlib_triangleFree_maxDegreeSix_fiveColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mathlib_triangleFree_maxDegreeSix_chromaticNumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureResearch.triangleFreeFiveGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- TargetMatch: Transition.TriangleFreeFiveGoal restated and accepted
+
+== 5. export
+  Challenge.ndjson: 11766793 bytes, 222907 records
+  Solution.ndjson: 41193160 bytes, 780059 records
+  TriangleFreeSix_Compact.ndjson: 41193370 bytes, 780059 records
+
+== 6. compact solution regenerated from the full solution's export
+/private/tmp/claude-501/-Users-gaelmeloux-Documents-Reed/187e6315-8f09-4a17-a2b4-605551da05e7/scratchpad/fresh1/out/TriangleFreeSix_Compact.regenerated.lean: 134464 bytes
+  byte-identical to Playground/TriangleFreeSix_Compact.lean
+
+== 7. compare_statements + check_axioms (Lake.Check.compareAt / checkAxioms)
+--- Challenge vs Solution
+challenge constants: 3791
+solution constants:  8783
+compare_statements: success
+check_axioms: success
+axioms used by the exported closure: [propext, Classical.choice, Quot.sound]
+--- Challenge vs TriangleFreeSix_Compact
+challenge constants: 3791
+solution constants:  8783
+compare_statements: success
+check_axioms: success
+axioms used by the exported closure: [propext, Classical.choice, Quot.sound]
+
+== 8. kernels (command lines of Lake.CLI.Check.bundledKernels / runBuiltinKernel)
+--- Solution
+  Lean paranoid  exit 0  
+  lean4lean      exit 0  checked 8037 declarations 
+  nanoda         exit 0  
+  con-leche      exit 0  con-leche: accepted 8040 declarations (--verified) con-leche: 2 declarations hoisted ahead of the pinned Nat o
+  con-ron        exit 0  con-ron: accepted 8040 declarations (--verified) con-ron: 2 declarations hoisted ahead of the pinned Nat opera
+  Lean default   exit 0  
+  nanoda (verbose): Checked 8783 declarations with no typechecker errors, 1 pretty printer errors: [
+--- TriangleFreeSix_Compact
+  Lean paranoid  exit 0  
+  lean4lean      exit 0  checked 8037 declarations 
+  nanoda         exit 0  
+  con-leche      exit 0  con-leche: accepted 8040 declarations (--verified) con-leche: 2 declarations hoisted ahead of the pinned Nat o
+  con-ron        exit 0  con-ron: accepted 8040 declarations (--verified) con-ron: 2 declarations hoisted ahead of the pinned Nat opera
+  Lean default   exit 0  
+  nanoda (verbose): Checked 8783 declarations with no typechecker errors, 1 pretty printer errors: [
+
+== 9. leanchecker over compiled modules (extra)
+FAIL: leanchecker

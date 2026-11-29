@@ -1,0 +1,28 @@
+== sources
+7afb5529e58e246de98b115b4b0d62328ebf45d581f9e36c3275760a069dc2e6  Challenge.lean
+a7450a7faf238f1504d096b2ec3f0533d5df6818b1643049ef41724da9facc7c  Solution.lean
+== build
+  Challenge: ok (2 sorry warnings)
+  Solution: ok (0 sorry warnings)
+== axioms (Solution)
+'mathlib_triangleFree_maxDegreeSix_fiveColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mathlib_triangleFree_maxDegreeSix_chromaticNumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== export
+  Challenge.ndjson: 11766793 bytes
+  Solution.ndjson: 41193160 bytes
+== compare_statements + check_axioms
+challenge constants: 3791
+solution constants:  8783
+compare_statements: success
+check_axioms: success
+axioms used by the exported closure: [propext, Classical.choice, Quot.sound]
+== kernels
+  lean-paranoid  exit 0
+  lean4lean      exit 0
+  nanoda         exit 0
+  con-leche      exit 0
+  con-ron        exit 0
+  lean-default   exit 0
+  nanoda (verbose): Checked 8783 declarations with no typechecker errors, 1 pretty printer errors: [
+JUDGEMENT: success
+exit 0

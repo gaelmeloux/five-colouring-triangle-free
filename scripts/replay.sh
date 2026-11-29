@@ -189,9 +189,16 @@ done
 
 # ---------------------------------------------------------------- 9. olean replay
 say "9. leanchecker over compiled modules (extra)"
-lake env "$BIN/leanchecker" "${MODULES[@]}" Solution TriangleFreeSix_Compact \
-  > "$OUT/logs/leanchecker_modules.log" 2>&1 || { cat "$OUT/logs/leanchecker_modules.log"; fail leanchecker; }
-echo "  leanchecker ${MODULES[*]} Solution TriangleFreeSix_Compact: exit 0"
+# One invocation per module: a single invocation over all 20 modules was killed (exit 137).
+: > "$OUT/logs/leanchecker_modules.log"
+for m in "${MODULES[@]}" Solution TriangleFreeSix_Compact; do
+  set +e
+  lake env "$BIN/leanchecker" "$m" >> "$OUT/logs/leanchecker_modules.log" 2>&1
+  rc=$?
+  set -e
+  echo "leanchecker $m: exit $rc" | tee -a "$OUT/logs/leanchecker_modules.log"
+  [ $rc -eq 0 ] || fail "leanchecker $m"
+done
 
 # ---------------------------------------------------------------- summary
 say "summary"

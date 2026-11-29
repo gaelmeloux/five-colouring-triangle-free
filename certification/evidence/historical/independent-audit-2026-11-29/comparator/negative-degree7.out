@@ -1,0 +1,18 @@
+== sources
+0f3b578771c4eb412685c60863be23c543086e4ccb05465463d38ae33be7b7b9  Challenge.lean
+8f2bf13df9f57d353ce29c772ebe9e9947576e48479e0075acf8f65f4db7150a  Solution.lean
+== build
+  Challenge: ok (0 sorry warnings)
+  Solution: ok (0 sorry warnings)
+== axioms (Solution)
+'mathlib_triangleFree_maxDegreeSix_fiveColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mathlib_triangleFree_maxDegreeSix_chromaticNumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+== export
+  Challenge.ndjson: 11766793 bytes
+  Solution.ndjson: 41193160 bytes
+== compare_statements + check_axioms
+challenge constants: 3791
+solution constants:  8783
+compare_statements: FAILURE: Challenge and solution theorem statement do not match: 'mathlib_triangleFree_maxDegreeSix_fiveColorable'
+FAIL: compare
+exit 1

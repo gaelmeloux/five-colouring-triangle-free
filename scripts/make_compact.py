@@ -30,4 +30,4 @@ tail = ("#print axioms ClosureResearch.triangleFreeFiveGoal\n"
         "#print axioms mathlib_triangleFree_maxDegreeSix_fiveColorable\n"
         "#print axioms mathlib_triangleFree_maxDegreeSix_chromaticNumber_le\n")
 open(out, "w", encoding="utf-8").write(header + body[len("import Mathlib\n"):] + tail)
-print(f"{out}: {len((header + body + tail).encode())} bytes")
+print(f"{out}: {len(open(out, 'rb').read())} bytes")

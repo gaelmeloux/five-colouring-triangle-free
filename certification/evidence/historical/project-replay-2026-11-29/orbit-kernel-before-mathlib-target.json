@@ -1,0 +1,480 @@
+{
+  "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "git_pins": {
+    "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "plausible": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+    "LeanSearchClient": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+    "importGraph": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+    "proofwidgets": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+    "aesop": "637fdbb8689a3387a82568b07355231f892144d7",
+    "Qq": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+    "batteries": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+    "Cli": "c830de39b67d5d447d854a4e390fff9bb0a9c897"
+  },
+  "binaries": {
+    "lean": "c7da4c1b7adf0834e19aff92bf06da80172405a93f54964b4abbe820366a96de",
+    "leanchecker": "126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00",
+    "leanexport": "748692e11022c0d73fc0d206631b47520efae6de8cd883c4f4f3ce86b592cd17",
+    "nanoda_bin": "f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778"
+  },
+  "frozen_definitions_matched": [
+    "def NoTriangle",
+    "def NoFourCycle",
+    "noncomputable def neighborsIn",
+    "noncomputable def deg",
+    "def ColorableOn",
+    "def ReedGirthFiveGoal"
+  ],
+  "checks": [
+    {
+      "module": "R142",
+      "source_sha256": "2bedcade34dbc4c4107beb886e7405d571f0d2c5f2917dadd31d8f62000dc5ec",
+      "targets": [
+        "ReedR000.reedGirthFiveGoal"
+      ],
+      "signatures": "ReedR000.reedGirthFiveGoal : ReedResearch.ReedGirthFiveGoal\n'ReedR000.reedGirthFiveGoal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 9644 declarations with no errors",
+      "export_bytes": 42661685
+    },
+    {
+      "module": "CompetingClosures",
+      "source_sha256": "304237898bac938fcabe6a1e0447f028774a69588ec1079ca1b4cae3cb9e51b6",
+      "targets": [
+        "ClosureResearch.insertBoth",
+        "ClosureResearch.blockedOutside",
+        "ClosureResearch.blockedOpposite",
+        "ClosureResearch.crowdedComponent",
+        "ClosureResearch.competingHoleDegrees",
+        "ClosureResearch.oppositeDegreeBudget"
+      ],
+      "signatures": "ClosureResearch.insertBoth.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A B : Finset V} {h z w : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (c : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z) (hw : w ∈ ClosureResearch.puncture G A h)\n  (outside : ReedR000.Bip G (insert z (A \\ ClosureResearch.puncture G A h))) :\n  ReedR000.Bip G (insert z ((insert h A).erase w))\n'ClosureResearch.insertBoth' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.blockedOutside.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A B : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (c : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z) (zb : z ∉ B) :\n  ¬ReedR000.Bip G (insert z (A \\ ClosureResearch.puncture G A h))\n'ClosureResearch.blockedOutside' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.blockedOpposite.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {h z w : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (c : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (ext : ReedR000.Bip G (insert z (A \\ ClosureResearch.puncture G A h))) (hw : w ∈ ClosureResearch.puncture G A h) :\n  z ∈ B ∧ ¬ReedR000.Bip G (insert w (B.erase z))\n'ClosureResearch.blockedOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.crowdedComponent.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (c : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z) (zb : z ∉ B) :\n  ∃ D, ReedR000.IsComp (A \\ ClosureResearch.puncture G A h) D ∧ 2 ≤ ReedR000.dg G D z\n'ClosureResearch.crowdedComponent' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.competingHoleDegrees.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (t : ReedR000.Tight A B h)\n  (c : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z) (zb : z ∉ B) :\n  ReedR000.dg G (A \\ ClosureResearch.puncture G A h) z = 2 ∧\n    ReedR000.dg G A z = 4 ∧\n      ReedR000.Tight B A z ∧ ReedR000.dg G (ReedR000.holes (A, B)) z = 0 ∧ ReedR000.dg G Finset.univ z = 6\n'ClosureResearch.competingHoleDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.oppositeDegreeBudget.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (c : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (ext : ReedR000.Bip G (insert z (A \\ ClosureResearch.puncture G A h))) :\n  ReedR000.dg G B z ≤ ReedR000.dg G (A \\ ClosureResearch.puncture G A h) z + 1\n'ClosureResearch.oppositeDegreeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6295 declarations with no errors",
+      "export_bytes": 25664037
+    },
+    {
+      "module": "OneSide",
+      "source_sha256": "6ca488cd49c7cfffe38fea037cce6d1a956eb487b03c7d43b1291fde8efb17de",
+      "targets": [
+        "ClosureResearch.CycleFamily.exteriorBip",
+        "ClosureResearch.switchForcesOpposite",
+        "ClosureResearch.oneSideCycles",
+        "ClosureResearch.oneSideUnique",
+        "ClosureResearch.initialCyclePuncture",
+        "ClosureResearch.directExposure",
+        "ClosureResearch.oppositeMovesUnique"
+      ],
+      "signatures": "ClosureResearch.CycleFamily.exteriorBip.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A : Finset V} {F : Finset (Finset V)} (family : ClosureResearch.CycleFamily G A F)\n  (ba : ReedR000.Bip G A) {K : Finset V} (hK : K ∈ F) {z : V} (hz : z ∈ K) (za : z ∉ A) :\n  ReedR000.Bip G (insert z (A \\ K.erase z))\n'ClosureResearch.CycleFamily.exteriorBip' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.switchForcesOpposite.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B K : Finset V} {F : Finset (Finset V)} {h z : V} (tri : ReedResearch.NoTriangle G)\n  (family : ClosureResearch.CycleFamily G A F) (hK : K ∈ F) (hz : z ∈ K) (za : z ∉ A)\n  (cz : ReedR000.Closes (K.erase z) z) (t : ReedR000.Tight A B h) (eq : ClosureResearch.puncture G A h = K.erase z)\n  (ne : h ≠ z) : z ∈ B ∧ ∀ w ∈ ClosureResearch.puncture G A h, ¬ReedR000.Bip G (insert w (B.erase z))\n'ClosureResearch.switchForcesOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.oneSideCycles.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A A' B : Finset V} {h j : V} (tri : ReedResearch.NoTriangle G) (first : ReedR000.Tight A B h)\n  (hr : ClosureResearch.OneSideReach G B A A') (last : ReedR000.Tight A' B j) :\n  ReedR000.Cyc A h = ReedR000.Cyc A' j ∨\n    Disjoint (ReedR000.Cyc A h) (ReedR000.Cyc A' j) ∧\n      ClosureResearch.AtMostOneEdge G (ReedR000.Cyc A h) (ReedR000.Cyc A' j)\n'ClosureResearch.oneSideCycles' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.oneSideUnique.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A A' B : Finset V} {h j : V} (tri : ReedResearch.NoTriangle G) (first : ReedR000.Tight A B h)\n  (hr : ClosureResearch.OneSideReach G B A A') (last : ReedR000.Tight A' B j)\n  (same : ClosureResearch.puncture G A h = ClosureResearch.puncture G A' j) : h = j\n'ClosureResearch.oneSideUnique' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.initialCyclePuncture.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A T B : Finset V} {x : V} (tri : ReedResearch.NoTriangle G)\n  (walk : ClosureResearch.OneSideReach G B A T) (last : ReedR000.Tight T B x) :\n  ∃ m ∈ ReedR000.Cyc T x,\n    m ∉ A ∧\n      m ∉ B ∧\n        ReedR000.IsComp A ((ReedR000.Cyc T x).erase m) ∧\n          (ReedR000.Bip G A → ReedR000.Bip G (insert m (A \\ (ReedR000.Cyc T x).erase m)))\n'ClosureResearch.initialCyclePuncture' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.directExposure.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A T B : Finset V} {x : V} (tri : ReedResearch.NoTriangle G) (ba : ReedR000.Bip G A) (xa : x ∈ A)\n  (walk : ClosureResearch.OneSideReach G B A T) (last : ReedR000.Tight T B x) :\n  ∃ m ∈ ReedR000.Cyc T x,\n    m ∉ A ∧ m ∉ B ∧ ReedR000.IsComp A ((ReedR000.Cyc T x).erase m) ∧ ReedR000.Bip G (insert m (A.erase x))\n'ClosureResearch.directExposure' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.oppositeMovesUnique.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B B' : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (first : ReedR000.Tight A B h)\n  (walk : ClosureResearch.OneSideReach G A B B') (last : ReedR000.Tight A B' z)\n  (same : ClosureResearch.puncture G A h = ClosureResearch.puncture G A z) : h = z\n'ClosureResearch.oppositeMovesUnique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5945 declarations with no errors",
+      "export_bytes": 24026141
+    },
+    {
+      "module": "MixedHistory",
+      "source_sha256": "985519f18fe7113a90c7078dd65a3722e73d1d1f057e4b45a574af2a6bfb9f4e",
+      "targets": [
+        "ClosureResearch.Omissions.noRepeat",
+        "ClosureResearch.bipInsertPair",
+        "ClosureResearch.twoHoleContact",
+        "ClosureResearch.mobileNeighborOfDoubleTight"
+      ],
+      "signatures": "ClosureResearch.Omissions.noRepeat.{u_1, u_2} {I : Type u_1} {V : Type u_2} [DecidableEq I]\n  {rules : Set (ClosureResearch.Omissions.Clause I V)} {s t : I → V} {moves : List I}\n  (p : ClosureResearch.Omissions.Steps rules s moves t) :\n  ∃ word, ClosureResearch.Omissions.Steps rules s word t ∧ word.Nodup\n'ClosureResearch.Omissions.noRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.bipInsertPair.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {S : Finset V} {h z : V} (bs : ReedR000.Bip G S) (hz : ¬G.Adj h z)\n  (sparse :\n    ∀ (D : Finset V), ReedR000.IsComp S D → ∀ x ∈ D, ∀ y ∈ D, G.Adj h x ∨ G.Adj z x → G.Adj h y ∨ G.Adj z y → x = y) :\n  ReedR000.Bip G (insert h (insert z S))\n'ClosureResearch.bipInsertPair' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.twoHoleContact.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A B : Finset V} {h z w : V} (opt : ReedR000.Opt G A B) (ha : h ∉ A) (hb : h ∉ B) (za : z ∉ A) (zb : z ∉ B)\n  (ne : h ≠ z) (hz : ¬G.Adj h z) (wa : w ∈ A) :\n  ∃ D, ReedR000.IsComp (A.erase w) D ∧ ∃ x ∈ D, ∃ y ∈ D, (G.Adj h x ∨ G.Adj z x) ∧ (G.Adj h y ∨ G.Adj z y) ∧ x ≠ y\n'ClosureResearch.twoHoleContact' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.mobileNeighborOfDoubleTight.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {x : V} (a : ReedR000.Tight A B x) (b : ReedR000.Tight B A x)\n  (low : 5 ≤ ReedR000.dg G Finset.univ x) (cap : ∀ (y : V), ReedR000.dg G Finset.univ y ≤ 6) :\n  ∃ y ∈ ReedR000.holes (A, B), G.Adj x y ∧ (ReedR000.Tight A B y ∨ ReedR000.Tight B A y)\n'ClosureResearch.mobileNeighborOfDoubleTight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 4891 declarations with no errors",
+      "export_bytes": 20207077
+    },
+    {
+      "module": "OrbitRank",
+      "source_sha256": "4333577855facbc6a525f8545aef6c7e304cfec1ea17c20d346b9b4ecc1b0668",
+      "targets": [
+        "ClosureResearch.mixedCycles",
+        "ClosureResearch.orbitRank"
+      ],
+      "signatures": "ClosureResearch.mixedCycles.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {base s t : ClosureResearch.State V} {h z : V} (tri : ReedResearch.NoTriangle G)\n  (noSwitch : ¬ClosureResearch.HasCompetingEntries G base) (rs : ClosureResearch.Walk G base s)\n  (rt : ClosureResearch.Walk G base t) (first : ReedR000.Tight s.1 s.2 h) (last : ReedR000.Tight t.1 t.2 z) :\n  ReedR000.Cyc s.1 h = ReedR000.Cyc t.1 z ∨\n    Disjoint (ReedR000.Cyc s.1 h) (ReedR000.Cyc t.1 z) ∧\n      ClosureResearch.AtMostOneEdge G (ReedR000.Cyc s.1 h) (ReedR000.Cyc t.1 z)\n'ClosureResearch.mixedCycles' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.orbitRank.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {s0 t : ClosureResearch.State V} (test : ClosureResearch.OrbitCriterion G s0) (h0 : ReedR000.Opt G s0.1 s0.2)\n  (hmax : ReedR000.IsMax s0 t) {h : V} (tight : ReedR000.Tight t.1 t.2 h) :\n  ∃ P,\n    ReedR000.IsComp s0.1 P ∧\n      h ∈ P ∧ P ⊆ ReedR000.Cyc t.1 h ∧ (∀ x ∈ P, ReedR000.rho x = ReedR000.rho h) ∧ ∃ a, ReedR000.Closes P a\n'ClosureResearch.orbitRank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6401 declarations with no errors",
+      "export_bytes": 26516958
+    },
+    {
+      "module": "SmallHoles",
+      "source_sha256": "fa4d256505ff74328b00e0559b93e9957b234f3b01ff78a33fb0c6b7084b75f0",
+      "targets": [
+        "ClosureResearch.nestedHoleDegree",
+        "ClosureResearch.tightAvoidTwo",
+        "ClosureResearch.repeatedCycleBlocker",
+        "ClosureResearch.clearTightBlockers",
+        "ClosureResearch.smallHolesStable",
+        "ClosureResearch.fiveColorOfThreeHoles",
+        "ClosureResearch.edgeAwayTwoSites",
+        "ClosureResearch.fourHolesStable",
+        "ClosureResearch.fiveColorOfFourHoles"
+      ],
+      "signatures": "ClosureResearch.nestedHoleDegree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {x z : V} (o : ReedR000.Opt G A B) (hx : ReedR000.Hole (A, B) x)\n  (hz : ReedR000.Hole (A, B) z) (ne : x ≠ z) (apart : ¬G.Adj x z) (sub : ReedR000.nbr G A x ⊆ ReedR000.nbr G A z) :\n  4 ≤ ReedR000.dg G A z\n'ClosureResearch.nestedHoleDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.tightAvoidTwo.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A B : Finset V} {x : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B x) (y z : V) :\n  ∃ p ∈ ReedR000.Cyc A x, ¬G.Adj y p ∧ ¬G.Adj z p\n'ClosureResearch.tightAvoidTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.repeatedCycleBlocker.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (t : ReedR000.Tight A B h) (hz : ReedR000.Hole (A, B) z)\n  (ne : z ≠ h) (hits : 2 ≤ ReedR000.dg G (ReedR000.Cyc A h) z) :\n  ReedR000.Tight B A z ∧ ReedR000.dg G (insert h A) z = 4 ∧ ReedR000.dg G Finset.univ z = 6\n'ClosureResearch.repeatedCycleBlocker' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.clearTightBlockers.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B T : Finset V} {p q : V} (tri : ReedResearch.NoTriangle G) (o : ReedR000.Opt G A B)\n  (pq : ¬G.Adj p q) (cover : ReedR000.holes (A, B) ⊆ insert p (insert q T)) (tight : ∀ x ∈ T, ReedR000.Tight A B x)\n  (apart : ∀ x ∈ T, ∀ y ∈ T, ¬G.Adj x y) :\n  ∃ t,\n    ClosureResearch.Walk G (A, B) t ∧\n      ReedR000.Opt G t.1 t.2 ∧ ∀ x ∈ ReedR000.holes t, ∀ y ∈ ReedR000.holes t, ¬G.Adj x y\n'ClosureResearch.clearTightBlockers' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.smallHolesStable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (size : (ReedR000.holes (A, B)).card ≤ 3) :\n  ∃ t,\n    ClosureResearch.Walk G (A, B) t ∧\n      ReedR000.Opt G t.1 t.2 ∧ ∀ x ∈ ReedR000.holes t, ∀ y ∈ ReedR000.holes t, ¬G.Adj x y\n'ClosureResearch.smallHolesStable' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfThreeHoles.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (size : (ReedR000.holes (A, B)).card ≤ 3) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfThreeHoles' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.edgeAwayTwoSites.{u_1} {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {S : Finset V} (tri : ReedResearch.NoTriangle G) (odd : ¬ReedR000.Bip G S) (p q : V) :\n  ∃ a ∈ S, ∃ b ∈ S, G.Adj a b ∧ a ≠ p ∧ a ≠ q ∧ b ≠ p ∧ b ≠ q\n'ClosureResearch.edgeAwayTwoSites' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fourHolesStable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (size : (ReedR000.holes (A, B)).card ≤ 4) :\n  ∃ t,\n    ClosureResearch.Walk G (A, B) t ∧\n      ReedR000.Opt G t.1 t.2 ∧ ∀ x ∈ ReedR000.holes t, ∀ y ∈ ReedR000.holes t, ¬G.Adj x y\n'ClosureResearch.fourHolesStable' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfFourHoles.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (size : (ReedR000.holes (A, B)).card ≤ 4) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfFourHoles' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6353 declarations with no errors",
+      "export_bytes": 26470032
+    },
+    {
+      "module": "PinnedBlocker",
+      "source_sha256": "5ffe95bdac7fec329fdaf2884e1daa63e77a85e140db5cea182450ed7773dee3",
+      "targets": [
+        "ClosureResearch.repeatedNeverTight",
+        "ClosureResearch.pinnedRepeatedBlocker",
+        "ClosureResearch.repeatExcludesPeer"
+      ],
+      "signatures": "ClosureResearch.repeatedNeverTight.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B U : Finset V} {x s : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B x)\n  (outside : s ∉ ReedR000.Cyc A x) (hits : 2 ≤ ReedR000.dg G (ReedR000.Cyc A x) s)\n  (walk : ClosureResearch.OneSideReach G B A U) : ¬ReedR000.Tight U B s\n'ClosureResearch.repeatedNeverTight' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.pinnedRepeatedBlocker.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B U : Finset V} {x s : V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (t : ReedR000.Tight A B x) (hs : ReedR000.Hole (A, B) s)\n  (ne : s ≠ x) (hits : 2 ≤ ReedR000.dg G (ReedR000.Cyc A x) s) (walk : ClosureResearch.OneSideReach G B A U) :\n  ReedR000.Tight B U s ∧ ReedR000.dg G (ReedR000.holes (U, B)) s ≤ 1\n'ClosureResearch.pinnedRepeatedBlocker' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.repeatExcludesPeer.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {x y s : V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (tx : ReedR000.Tight A B x) (ty : ReedR000.Tight A B y)\n  (yx : y ≠ x) (apart : ¬G.Adj y x) (hs : ReedR000.Hole (A, B) s) (sx : s ≠ x)\n  (hits : 2 ≤ ReedR000.dg G (ReedR000.Cyc A x) s) (v : V) : v ∈ ReedR000.Cyc A y → ¬G.Adj s v\n'ClosureResearch.repeatExcludesPeer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5972 declarations with no errors",
+      "export_bytes": 24132808
+    },
+    {
+      "module": "BalancedCore",
+      "source_sha256": "f1ee6ce886ae9af1d3c4e2c4c418665ff0c88eeaf31fa16645db61ee1e591ff6",
+      "targets": [
+        "ClosureResearch.outerEdgeEscape",
+        "ClosureResearch.threeCoverForcesTwo",
+        "ClosureResearch.threeAgainstThree"
+      ],
+      "signatures": "ClosureResearch.outerEdgeEscape.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A₀ A₁ B₀ B₁ : Finset V} {u v w : V} (tri : ReedResearch.NoTriangle G) (ua : u ∈ A₀)\n  (vb : v ∈ B₀) (wb : w ∈ B₀) (vw : G.Adj v w) (uv : ¬G.Adj u v) (uw : ¬G.Adj u w) (otherA : ClosureResearch.EdgeIn A₁)\n  (otherB : ClosureResearch.EdgeIn B₁) :\n  ∃ a ∈ A₀, ∃ c ∈ A₁, ∃ b ∈ B₀, ∃ d ∈ B₁, ¬G.Adj a b ∧ ¬G.Adj a d ∧ ¬G.Adj c b ∧ ¬G.Adj c d\n'ClosureResearch.outerEdgeEscape' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.threeCoverForcesTwo.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {S M : Finset V} {p : V} (tri : ReedResearch.NoTriangle G) (odd : ¬ReedR000.Bip G S)\n  (size : M.card ≤ 3) (cover : ∀ a ∈ S, ∀ b ∈ S, G.Adj a b → a ∈ M ∨ b ∈ M)\n  (hits : ∀ a ∈ S, ∀ b ∈ S, a ∉ M → G.Adj a b → G.Adj p a ∨ G.Adj p b) : 2 ≤ ReedR000.dg G (S \\ M) p\n'ClosureResearch.threeCoverForcesTwo' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.threeAgainstThree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {M N : ClosureResearch.ThreeDomains G} (tri : ReedResearch.NoTriangle G)\n  (mn : ClosureResearch.PivotBudget M N)\n  (capacity : ∀ (i : Bool), ∀ u ∈ M.wing i, ReedR000.dg G (N.wing false) u + ReedR000.dg G (N.wing true) u ≤ 4) :\n  ∃ x y, ClosureResearch.Compatible x y\n'ClosureResearch.threeAgainstThree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 4546 declarations with no errors",
+      "export_bytes": 18597754
+    },
+    {
+      "module": "ForestReduction",
+      "source_sha256": "e9ebb562d93c9f2b9b792269c05674da98c9c3c3763fcbe66866f9e050229139",
+      "targets": [
+        "ClosureResearch.bipOneBridge",
+        "ClosureResearch.SliceForest.add",
+        "ClosureResearch.forestReduction"
+      ],
+      "signatures": "ClosureResearch.bipOneBridge.{u_1} {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {D E : Finset V} (bd : ReedR000.Bip G D) (be : ReedR000.Bip G E) (one : ClosureResearch.AtMostOneEdge G D E) :\n  ReedR000.Bip G (D ∪ E)\n'ClosureResearch.bipOneBridge' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.add.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X D : Finset V} {K : V → Finset V} {h : V} (tri : ReedResearch.NoTriangle G)\n  (f : ClosureResearch.SliceForest G A B X K) (fresh : h ∉ X) (r : ClosureResearch.Recorded G A B (insert h X) h D)\n  (budget : ReedR000.dg G ((A ∪ X) \\ D) h ≤ 1) (contacts : ∀ v ∈ A, G.Adj h v → v ∈ D ∨ ∃ j ∈ X, v ∈ K j) :\n  ClosureResearch.SliceForest G A B (insert h X) (Function.update K h D)\n'ClosureResearch.SliceForest.add' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.forestReduction.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B) :\n  ∃ X Y K L, ClosureResearch.ForestAllocation G A B X Y K L\n'ClosureResearch.forestReduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6834 declarations with no errors",
+      "export_bytes": 29355316
+    },
+    {
+      "module": "ForestColour",
+      "source_sha256": "0b92b91092f0ac2ecbdb737b857d81f2e724478531beb64302ef4f2f35053794",
+      "targets": [
+        "ClosureResearch.fiveColorOfSmallForest",
+        "ClosureResearch.fiveColorOfFiveHoles",
+        "ClosureResearch.fiveColorOfDeleteFive"
+      ],
+      "signatures": "ClosureResearch.fiveColorOfSmallForest.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (size : Y.card ≤ 2) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfSmallForest' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfFiveHoles.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (size : (ReedR000.holes (A, B)).card ≤ 5) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfFiveHoles' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfDeleteFive.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {D : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (size : D.card ≤ 5)\n  (four : ReedResearch.ColorableOn G (Finset.univ \\ D) 4) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfDeleteFive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 7382 declarations with no errors",
+      "export_bytes": 33194358
+    },
+    {
+      "module": "SixHoles",
+      "source_sha256": "74135968675e3031df72fbeff44a6b392f015453409d80254c524351fec8b593",
+      "targets": [
+        "ClosureResearch.fiveColorOfSixHoles",
+        "ClosureResearch.fiveColorOfDeleteSix"
+      ],
+      "signatures": "ClosureResearch.fiveColorOfSixHoles.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (size : (ReedR000.holes (A, B)).card ≤ 6) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfSixHoles' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfDeleteSix.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {D : Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (size : D.card ≤ 6)\n  (four : ReedResearch.ColorableOn G (Finset.univ \\ D) 4) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfDeleteSix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 7490 declarations with no errors",
+      "export_bytes": 34650066
+    },
+    {
+      "module": "BridgeChoices",
+      "source_sha256": "64cae1f7d5646c1727283d70deffd397abffa264371e1a2a1df2f326347eb2ee",
+      "targets": [
+        "ClosureResearch.pathCoverCriterion",
+        "ClosureResearch.twoPinCover"
+      ],
+      "signatures": "ClosureResearch.pathCoverCriterion (joints : List Bool) (left right : Bool) :\n  ClosureResearch.PathCover joints left right ↔ left = true ∨ right = true ∨ true ∈ joints\n'ClosureResearch.pathCoverCriterion' depends on axioms: [propext]\nClosureResearch.twoPinCover.{u_1, u_2, u_3} {I : Type u_1} {S : Type u_2} {E : Type u_3}\n  (B : ClosureResearch.BridgeChoices I S E) (p : I → S) (T : Finset I) :\n  B.Extends p T ↔ ∀ U ⊆ T, U.card ≤ 2 → B.Extends p U\n'ClosureResearch.twoPinCover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 4371 declarations with no errors",
+      "export_bytes": 17565931
+    },
+    {
+      "module": "OrbitColour",
+      "source_sha256": "17634278b58aff3636cf56d4060cc392f53cfac6f9b894e300ed045ba14ac394",
+      "targets": [
+        "ClosureResearch.stableInOrbit",
+        "ClosureResearch.fiveColorOfOrbit",
+        "ClosureResearch.obstructionInEveryOrbit",
+        "ClosureResearch.CompetingEntries.blockedSites"
+      ],
+      "signatures": "ClosureResearch.stableInOrbit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A0 B0 : Finset V} (h0 : ReedR000.Opt G A0 B0) (sq : ClosureResearch.OrbitCriterion G (A0, B0))\n  (deg : ∀ (v : V), ReedResearch.deg G v ≤ 6) :\n  ∃ A B,\n    ClosureResearch.Walk G (A0, B0) (A, B) ∧\n      ReedR000.Opt G A B ∧ ∀ (x y : V), x ∉ A → x ∉ B → y ∉ A → y ∉ B → ¬G.Adj x y\n'ClosureResearch.stableInOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfOrbit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} (opt : ReedR000.Opt G A B) (test : ClosureResearch.OrbitCriterion G (A, B))\n  (deg : ∀ (v : V), ReedResearch.deg G v ≤ 6) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.obstructionInEveryOrbit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] (tri : ReedResearch.NoTriangle G) (deg : ∀ (v : V), ReedResearch.deg G v ≤ 6)\n  (bad : ¬ReedResearch.ColorableOn G Finset.univ 5) {A B : Finset V} (opt : ReedR000.Opt G A B) :\n  ClosureResearch.HasCompetingEntries G (A, B) ∨ ClosureResearch.HasCompetingEntries G (B, A)\n'ClosureResearch.obstructionInEveryOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.CompetingEntries.blockedSites.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {base s t : ClosureResearch.State V} {h z : V} (tri : ReedResearch.NoTriangle G)\n  (pair : ClosureResearch.CompetingEntries G base s t h z) (w : V) :\n  w ∈ ClosureResearch.puncture G s.1 h → ¬ReedR000.Bip G (insert w (s.2.erase z))\n'ClosureResearch.CompetingEntries.blockedSites' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 9636 declarations with no errors",
+      "export_bytes": 42420158
+    },
+    {
+      "module": "TransversalCriterion",
+      "source_sha256": "00f26a39d89ddad898bb0917761035e919d08c96ba2724964a2128f2f8805c8b",
+      "targets": [
+        "ClosureResearch.haxellTransversal"
+      ],
+      "signatures": "ClosureResearch.haxellTransversal.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq I]\n  (G : SimpleGraph V) (p : V → I) (T : Finset I)\n  (cond :\n    ∀ S ⊆ T,\n      S.Nonempty →\n        ∀ (D : Finset V), (∀ d ∈ D, p d ∈ S) → (∀ (w : V), p w ∈ S → ∃ d ∈ D, G.Adj w d) → 2 * (S.card - 1) < D.card) :\n  ∃ R, Finset.image p R = T ∧ Set.InjOn p ↑R ∧ ∀ v ∈ R, ∀ w ∈ R, ¬G.Adj v w\n'ClosureResearch.haxellTransversal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 4963 declarations with no errors",
+      "export_bytes": 21452741
+    },
+    {
+      "module": "DominationCount",
+      "source_sha256": "9a8c6e148f8de6e6752bb8c65d97e501583c1f4059a49ff3e683f3c7bb35c68a",
+      "targets": [
+        "ClosureResearch.fourSitesAwayPort",
+        "ClosureResearch.pairedSitesDegree",
+        "ClosureResearch.pairedSitesDegreeOr",
+        "ClosureResearch.fourSiteDomination"
+      ],
+      "signatures": "ClosureResearch.fourSitesAwayPort.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {C : Finset V} (tri : ReedResearch.NoTriangle G) (odd : ¬ReedR000.Bip G C)\n  (reg : ∀ u ∈ C, ReedR000.dg G C u = 2) (p : V) : ∃ T ⊆ C.erase p, T.card = 4 ∧ ∀ (s : V), ReedR000.dg G T s ≤ 2\n'ClosureResearch.fourSitesAwayPort' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.pairedSitesDegree.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq I]\n  {G : SimpleGraph V} [DecidableRel G.Adj] {J : Finset I} {K T : I → Finset V} {s : V} (sub : ∀ i ∈ J, T i ⊆ K i)\n  (localCap : ∀ i ∈ J, ReedR000.dg G (T i) s ≤ 2) (parts : {i ∈ J | 0 < ReedR000.dg G (K i) s}.card ≤ 2)\n  (privateRepeat : ∀ i ∈ J, 2 ≤ ReedR000.dg G (K i) s → ∀ j ∈ J, j ≠ i → ReedR000.dg G (K j) s = 0) :\n  ReedR000.dg G (J.biUnion T) s ≤ 2\n'ClosureResearch.pairedSitesDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.pairedSitesDegreeOr.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq I]\n  {G : SimpleGraph V} [DecidableRel G.Adj] {J : Finset I} {K T : I → Finset V} {s : V} (dis : (↑J).PairwiseDisjoint K)\n  (sub : ∀ i ∈ J, T i ⊆ K i) (localCap : ∀ i ∈ J, ReedR000.dg G (T i) s ≤ 2)\n  (contacts : (∃ j ∈ J, ∀ v ∈ J.biUnion K, G.Adj s v → v ∈ K j) ∨ (ReedR000.nbr G (J.biUnion K) s).card ≤ 2) :\n  ReedR000.dg G (J.biUnion T) s ≤ 2\n'ClosureResearch.pairedSitesDegreeOr' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fourSiteDomination.{u_1, u_2} {V : Type u_1} {I : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq I]\n  {G : SimpleGraph V} [DecidableRel G.Adj] (p : V → I) (S D : Finset I) (X : Finset V) (sub : D ⊆ S)\n  (four : ∀ i ∈ D, {v | p v = i}.card = 4) (dom : ∀ (v : V), p v ∈ D → ∃ w ∈ X, G.Adj w v)\n  (cap : ∀ w ∈ X, ReedR000.dg G {v | p v ∈ S} w ≤ 2) : 2 * D.card ≤ X.card\n'ClosureResearch.fourSiteDomination' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 4813 declarations with no errors",
+      "export_bytes": 19132985
+    },
+    {
+      "module": "BridgelessContacts",
+      "source_sha256": "a99286d48932bc77d5fe681394692fc56fe6b677ec27a61b8cabe69cc22d6713",
+      "targets": [
+        "ClosureResearch.exposeSeparated",
+        "ClosureResearch.bridgelessContacts"
+      ],
+      "signatures": "ClosureResearch.exposeSeparated.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (tri : ReedResearch.NoTriangle G) (o : ReedR000.Opt G A B)\n  (sep : ClosureResearch.Separated G X K) (ready : ∀ i ∈ X, ReedR000.Tight A B i ∧ ReedR000.Cyc A i = K i)\n  (pick : V → V) (site : ∀ i ∈ X, pick i ∈ K i) : ∃ U, ReedR000.Opt G U B ∧ U ⊆ A ∪ X ∧ ∀ i ∈ X, pick i ∉ U\n'ClosureResearch.exposeSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.bridgelessContacts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (right : ClosureResearch.Separated G Y L) {i s : V} (ix : i ∈ X)\n  (si : s ∈ K i) : (∃ j ∈ Y, ∀ v ∈ Y.biUnion L, G.Adj s v → v ∈ L j) ∨ (ReedR000.nbr G (Y.biUnion L) s).card ≤ 2\n'ClosureResearch.bridgelessContacts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6042 declarations with no errors",
+      "export_bytes": 24776146
+    },
+    {
+      "module": "TertiaryColour",
+      "source_sha256": "8b58b09d7a91d7b8b09edcd2a830778ea6a9b1e49d56f89a30d116c301e4084b",
+      "targets": [
+        "ClosureResearch.fiveColorOfExclusiveForest"
+      ],
+      "signatures": "ClosureResearch.fiveColorOfExclusiveForest.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (o : ReedR000.Opt G A B) (f : ClosureResearch.ForestAllocation G A B X Y K L)\n  (left : ClosureResearch.ExclusiveContacts G X Y K L) (right : ClosureResearch.ExclusiveContacts G Y X L K) :\n  ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfExclusiveForest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6854 declarations with no errors",
+      "export_bytes": 30454863
+    },
+    {
+      "module": "BridgelessColour",
+      "source_sha256": "1b1d9ce1c92ad427740482c394c2b6bc5582610db4f832801900e8d0912b8e9b",
+      "targets": [
+        "ClosureResearch.fiveColorOfBridgelessForest"
+      ],
+      "signatures": "ClosureResearch.fiveColorOfBridgelessForest.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (left : ClosureResearch.Separated G X K)\n  (right : ClosureResearch.Separated G Y L) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfBridgelessForest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6905 declarations with no errors",
+      "export_bytes": 31374182
+    },
+    {
+      "module": "CycleTransfer",
+      "source_sha256": "0379882492f5284363c4bfb78c13639a49da3d74a16d0a65e7a53f74d948963d",
+      "targets": [
+        "ClosureResearch.twoHoleTransfer",
+        "ClosureResearch.exposedTransferContacts",
+        "ClosureResearch.transferBridgeAtEntrant",
+        "ClosureResearch.reciprocalTransferRotations"
+      ],
+      "signatures": "ClosureResearch.twoHoleTransfer.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B : Finset V} {s u v : V} (opt : ReedR000.Opt G A B) (cap : ReedR000.dg G Finset.univ s ≤ 6)\n  (hs : ReedR000.Hole (A, B) s) (hu : ReedR000.Hole (A, B) u) (hv : ReedR000.Hole (A, B) v) (uv : u ≠ v)\n  (su : G.Adj s u) (sv : G.Adj s v) :\n  ReedR000.Tight A B s ∧ ReedR000.Tight B A s ∧ ReedR000.nbr G (ReedR000.holes (A, B)) s = {u, v}\n'ClosureResearch.twoHoleTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.exposedTransferContacts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B U : Finset V} {s u v j : V} (tri : ReedResearch.NoTriangle G) (opt : ReedR000.Opt G A B)\n  (cap : ReedR000.dg G Finset.univ s ≤ 6) (hs : ReedR000.Hole (A, B) s) (hu : ReedR000.Hole (A, B) u)\n  (hv : ReedR000.Hole (A, B) v) (uv : u ≠ v) (su : G.Adj s u) (sv : G.Adj s v)\n  (walk : ClosureResearch.OneSideReach G B A U) (old : ReedR000.Tight U B j) (outside : s ∉ ReedR000.Cyc U j) :\n  Disjoint (ReedR000.Cyc A s) (ReedR000.Cyc U j) ∧\n    ClosureResearch.AtMostOneEdge G (ReedR000.Cyc A s) (ReedR000.Cyc U j) ∧ ReedR000.nbr G (ReedR000.Cyc U j) s ⊆ {u, v}\n'ClosureResearch.exposedTransferContacts' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.transferBridgeAtEntrant.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y D : Finset V} {K : V → Finset V} {s : V} (tri : ReedResearch.NoTriangle G)\n  (f : ClosureResearch.SliceForest G A B X K) (fresh : s ∉ X) (r : ClosureResearch.Recorded G A B Y s D) {j a b : V}\n  (jX : j ∈ X) (aD : a ∈ D) (bK : b ∈ K j) (edge : G.Adj a b) : a = s\n'ClosureResearch.transferBridgeAtEntrant' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.reciprocalTransferRotations.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A A' B : Finset V} {s q x y : V} (earlier : ReedR000.Tight B A q)\n  (later : ReedR000.Tight A' B s) (keep : q ∉ A') (ne : q ≠ s) (xc : x ∈ ReedR000.Cyc A' s)\n  (yc : y ∈ ReedR000.Cyc B q) :\n  ClosureResearch.Walk G (A', B) ((insert s A').erase x, (insert q B).erase y) ∧\n    ReedR000.Opt G ((insert s A').erase x) ((insert q B).erase y)\n'ClosureResearch.reciprocalTransferRotations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5978 declarations with no errors",
+      "export_bytes": 24071538
+    },
+    {
+      "module": "RingExchange",
+      "source_sha256": "c899ba6836eea7c82681d1c9bd15694b19c637497641c6d857ead1ffcfe40d44",
+      "targets": [
+        "ClosureResearch.arcPicksCriterion",
+        "ClosureResearch.ringPinCriterion",
+        "ClosureResearch.ringOneTightCriterion",
+        "ClosureResearch.ringTwoTightCriterion",
+        "ClosureResearch.twoJointExchangeObstruction",
+        "ClosureResearch.twoJointsSeparatelyTight"
+      ],
+      "signatures": "ClosureResearch.arcPicksCriterion (js : List Bool) (l r : Bool) :\n  (∃ p, ClosureResearch.ArcPicks js l r p) ↔ ClosureResearch.PathCover js l r\n'ClosureResearch.arcPicksCriterion' depends on axioms: [propext, Classical.choice]\nClosureResearch.ringPinCriterion (forward back : List Bool) (a b : Bool × Bool) :\n  ClosureResearch.RingPins forward back a b ↔\n    (a.2 = true ∨ b.1 = true ∨ true ∈ forward) ∧ (b.2 = true ∨ a.1 = true ∨ true ∈ back)\n'ClosureResearch.ringPinCriterion' depends on axioms: [propext, Classical.choice]\nClosureResearch.ringOneTightCriterion (other : List Bool) :\n  (∃ p, ClosureResearch.ArcPicks other false false p) ↔ true ∈ other\n'ClosureResearch.ringOneTightCriterion' depends on axioms: [propext, Classical.choice]\nClosureResearch.ringTwoTightCriterion (forward back : List Bool) (a b : Bool) (simple : forward ≠ [] ∨ back ≠ []) :\n  ClosureResearch.RingTwoTight forward back a b ↔ (forward = [] ∨ true ∈ forward) ∧ (back = [] ∨ true ∈ back)\n'ClosureResearch.ringTwoTightCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.twoJointExchangeObstruction {forward back : List Bool} (simple : forward ≠ [] ∨ back ≠ [])\n  (hf : true ∉ forward) (hb : true ∉ back) : ¬ClosureResearch.RingTwoTight forward back true true\n'ClosureResearch.twoJointExchangeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.twoJointsSeparatelyTight {forward back : List Bool} (simple : forward ≠ [] ∨ back ≠ [])\n  (hf : true ∉ forward) (hb : true ∉ back) :\n  (∃ p, ClosureResearch.ArcPicks (forward ++ true :: back) false false p) ∧\n    (∃ q, ClosureResearch.ArcPicks (back ++ true :: forward) false false q) ∧\n      ¬ClosureResearch.RingTwoTight forward back true true\n'ClosureResearch.twoJointsSeparatelyTight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 556 declarations with no errors",
+      "export_bytes": 1250059
+    },
+    {
+      "module": "TransferCollision",
+      "source_sha256": "d8c77b405c46da04f5f78566c703fd09e730945c495c3ac63f6ac891994675c6",
+      "targets": [
+        "ClosureResearch.competingReleaseLoss",
+        "ClosureResearch.sparseCompetingReleaseLoss",
+        "ClosureResearch.competingOppositeSupportContains",
+        "ClosureResearch.distinctSourcesExcludeClosure",
+        "ClosureResearch.oppositeSupportForcesExteriorContact"
+      ],
+      "signatures": "ClosureResearch.competingReleaseLoss.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B B' : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (ext : ReedR000.Bip G (insert z (A \\ ClosureResearch.puncture G A h))) (dis : Disjoint A B') (rep : ReedR000.Bip G B')\n  (hh : h ∉ B') (zz : z ∉ B') : B'.card < B.card\n'ClosureResearch.competingReleaseLoss' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.sparseCompetingReleaseLoss.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B B' : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (sparse : ∀ (D : Finset V), ReedR000.IsComp (A \\ ClosureResearch.puncture G A h) D → ReedR000.dg G D z ≤ 1)\n  (dis : Disjoint A B') (rep : ReedR000.Bip G B') (hh : h ∉ B') (zz : z ∉ B') : B'.card < B.card\n'ClosureResearch.sparseCompetingReleaseLoss' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.competingOppositeSupportContains.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B U : Finset V} {h z j : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (ext : ReedR000.Bip G (insert z (A \\ ClosureResearch.puncture G A h))) (walk : ClosureResearch.OneSideReach G A B U)\n  (source : ReedR000.Tight U A j) (member : z ∈ ReedR000.Cyc U j) : h ∈ ReedR000.Cyc U j\n'ClosureResearch.competingOppositeSupportContains' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.distinctSourcesExcludeClosure.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y K L : Finset V} {h z i j : V} (tri : ReedResearch.NoTriangle G)\n  (t : ReedR000.Tight A B h) (left : ClosureResearch.Recorded G B A X i K)\n  (right : ClosureResearch.Recorded G B A Y j L) (ij : i ≠ j) (hk : h ∈ K) (zl : z ∈ L)\n  (sparse : ∀ (D : Finset V), ReedR000.IsComp (A \\ ClosureResearch.puncture G A h) D → ReedR000.dg G D z ≤ 1) :\n  ¬ReedR000.Closes (ClosureResearch.puncture G A h) z\n'ClosureResearch.distinctSourcesExcludeClosure' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.oppositeSupportForcesExteriorContact.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]\n  {G : SimpleGraph V} [DecidableRel G.Adj] {A B U : Finset V} {h z j : V} (tri : ReedResearch.NoTriangle G)\n  (t : ReedR000.Tight A B h) (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (walk : ClosureResearch.OneSideReach G A B U) (source : ReedR000.Tight U A j) (member : z ∈ ReedR000.Cyc U j) :\n  1 ≤ ReedR000.dg G (A \\ ClosureResearch.puncture G A h) z\n'ClosureResearch.oppositeSupportForcesExteriorContact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5956 declarations with no errors",
+      "export_bytes": 24132381
+    },
+    {
+      "module": "AsymmetricClosure",
+      "source_sha256": "5c9c463d86e9a9ea9dd48e121d429f27d95b6b09ede6f75ef481b147ebf7ada0",
+      "targets": [
+        "ClosureResearch.AsymmetricClosure.nativeFullBlocked",
+        "ClosureResearch.AsymmetricClosure.nativeOneHole",
+        "ClosureResearch.AsymmetricClosure.weakFullCost",
+        "ClosureResearch.AsymmetricClosure.crossedFullBudget"
+      ],
+      "signatures": "ClosureResearch.AsymmetricClosure.nativeFullBlocked (h m n z : Bool) :\n  ClosureResearch.AsymmetricClosure.admissible (ClosureResearch.AsymmetricClosure.side false false h m n z) none = false\n'ClosureResearch.AsymmetricClosure.nativeFullBlocked' does not depend on any axioms\nClosureResearch.AsymmetricClosure.nativeOneHole (hole : Fin 17) (h m n z : Bool) :\n  ClosureResearch.AsymmetricClosure.admissible (ClosureResearch.AsymmetricClosure.side false false h m n z)\n        (some ↑hole) =\n      true →\n    12 ≤\n      ClosureResearch.AsymmetricClosure.coreCost (ClosureResearch.AsymmetricClosure.side false false h m n z)\n        (some ↑hole)\n'ClosureResearch.AsymmetricClosure.nativeOneHole' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.AsymmetricClosure.weakFullCost (weakLeft released h m n z : Bool) :\n  ClosureResearch.AsymmetricClosure.admissible (ClosureResearch.AsymmetricClosure.side weakLeft released h m n z) none =\n      true →\n    released = true ∧\n      ClosureResearch.AsymmetricClosure.coreCost (ClosureResearch.AsymmetricClosure.side weakLeft released h m n z)\n            none +\n          released.toNat =\n        14\n'ClosureResearch.AsymmetricClosure.weakFullCost' does not depend on any axioms\nClosureResearch.AsymmetricClosure.crossedFullBudget (s : ℕ → Bool) :\n  16 ≤ 12 + ClosureResearch.AsymmetricClosure.coreCost s none\n'ClosureResearch.AsymmetricClosure.crossedFullBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 2041 declarations with no errors",
+      "export_bytes": 8075573
+    },
+    {
+      "module": "ForestPlacement",
+      "source_sha256": "b7ef277e1c74fd31404eedc6ae41608a2108469081aad51336e66daae347bacd",
+      "targets": [
+        "ClosureResearch.SliceForest.placementCard",
+        "ClosureResearch.ForestAllocation.placementFeas",
+        "ClosureResearch.maxOrderHoleDegrees",
+        "ClosureResearch.forestPlacementHoleCap",
+        "ClosureResearch.forestOppositePartCap"
+      ],
+      "signatures": "ClosureResearch.SliceForest.placementCard.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) (p : V → V) (pin : ∀ i ∈ X, p i ∈ K i) :\n  (ClosureResearch.placed A X p).card = A.card\n'ClosureResearch.SliceForest.placementCard' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.ForestAllocation.placementFeas.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (f : ClosureResearch.ForestAllocation G A B X Y K L)\n  (o : ReedR000.Opt G A B) (p q : V → V) (pa : ∀ i ∈ X, p i ∈ K i) (qb : ∀ j ∈ Y, q j ∈ L j) :\n  ReedR000.Feas G (ClosureResearch.placed A X p) (ClosureResearch.placed B Y q)\n'ClosureResearch.ForestAllocation.placementFeas' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.maxOrderHoleDegrees.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B P Q : Finset V} (o : ReedR000.Opt G A B) (pq : ReedR000.Feas G P Q)\n  (order : P.card + Q.card = A.card + B.card) {s : V} (hs : ReedR000.Hole (P, Q) s) :\n  2 ≤ ReedR000.dg G P s ∧ 2 ≤ ReedR000.dg G Q s\n'ClosureResearch.maxOrderHoleDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.forestPlacementHoleCap.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (p q : V → V) (pa : ∀ i ∈ X, p i ∈ K i) (qb : ∀ j ∈ Y, q j ∈ L j)\n  {s : V} (hs : ReedR000.Hole (ClosureResearch.placed A X p, ClosureResearch.placed B Y q) s) :\n  ReedR000.dg G (ReedR000.holes (ClosureResearch.placed A X p, ClosureResearch.placed B Y q)) s ≤ 2\n'ClosureResearch.forestPlacementHoleCap' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.forestOppositePartCap.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) {i s : V} (ix : i ∈ X) (si : s ∈ K i) :\n  {j ∈ Y | 0 < ReedR000.dg G (L j) s}.card ≤ 2\n'ClosureResearch.forestOppositePartCap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5989 declarations with no errors",
+      "export_bytes": 24089524
+    },
+    {
+      "module": "ForestHigh",
+      "source_sha256": "5fd0044f57ad8a4b2639a72b78a8b12556c9703034820146e054418a42c5076b",
+      "targets": [
+        "ClosureResearch.Recorded.lowOnSupport",
+        "ClosureResearch.SliceForest.high_outside",
+        "ClosureResearch.SliceForest.high_neighbours_repuncture",
+        "ClosureResearch.SliceForest.high_subset_repuncture"
+      ],
+      "signatures": "ClosureResearch.Recorded.lowOnSupport.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X C : Finset V} {j v : V} (r : ClosureResearch.Recorded G A B X j C)\n  (tri : ReedResearch.NoTriangle G) (va : v ∈ A) (vc : v ∈ C) : ReedR000.dg G A v ≤ 2\n'ClosureResearch.Recorded.lowOnSupport' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.high_outside.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) {v : V} (hv : v ∈ ClosureResearch.high G A) {j : V} (hj : j ∈ X) : v ∉ K j\n'ClosureResearch.SliceForest.high_outside' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.high_neighbours_repuncture.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]\n  {G : SimpleGraph V} [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V}\n  (f : ClosureResearch.SliceForest G A B X K) (tri : ReedResearch.NoTriangle G) (O : Finset V)\n  (only : ∀ w ∈ O, ∃ j ∈ X, w ∈ K j) {v : V} (hv : v ∈ ClosureResearch.high G A) :\n  ReedR000.nbr G ((A ∪ X) \\ O) v = ReedR000.nbr G A v\n'ClosureResearch.SliceForest.high_neighbours_repuncture' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.high_subset_repuncture.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) (O : Finset V) (only : ∀ w ∈ O, ∃ j ∈ X, w ∈ K j) :\n  ClosureResearch.high G A ⊆ ClosureResearch.high G ((A ∪ X) \\ O)\n'ClosureResearch.SliceForest.high_subset_repuncture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5879 declarations with no errors",
+      "export_bytes": 23315335
+    },
+    {
+      "module": "ForestSites",
+      "source_sha256": "d678e3a1136a06a16a3c6bb24bf875fe9de553b031ff9db6b1b9af68eee9f909",
+      "targets": [
+        "ClosureResearch.SliceForest.site_mem_placed",
+        "ClosureResearch.SliceForest.preservedCycleDegree"
+      ],
+      "signatures": "ClosureResearch.SliceForest.site_mem_placed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) {p : V → V} (pin : ∀ i ∈ X, p i ∈ K i) {j x : V} (jx : j ∈ X) (xj : x ∈ K j) :\n  x ∈ ClosureResearch.placed A X p ↔ x ≠ p j\n'ClosureResearch.SliceForest.site_mem_placed' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.preservedCycleDegree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) {p : V → V} (pin : ∀ i ∈ X, p i ∈ K i) {j x b : V} (jx : j ∈ X) (xj : x ∈ K j)\n  (miss : ¬G.Adj x (p j)) (apart : ¬G.Adj x b) : 2 ≤ ReedR000.dg G ((ClosureResearch.placed A X p).erase b) x\n'ClosureResearch.SliceForest.preservedCycleDegree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5887 declarations with no errors",
+      "export_bytes": 23374880
+    },
+    {
+      "module": "ForestCovers",
+      "source_sha256": "d4f18c743f5c97d289885742af9867a88d8caf3f8caacb80a7cf0ce2c1f273e6",
+      "targets": [
+        "ClosureResearch.SliceForest.onePinCover",
+        "ClosureResearch.SliceForest.twoPinCoverExcept"
+      ],
+      "signatures": "ClosureResearch.SliceForest.onePinCover.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} {i u : V} (tri : ReedResearch.NoTriangle G)\n  (f : ClosureResearch.SliceForest G A B X K) (hi : i ∈ X) (hu : u ∈ K i) :\n  ∃ p, (∀ j ∈ X, p j ∈ K j) ∧ p i = u ∧ ClosureResearch.CoversExcept G X K p none\n'ClosureResearch.SliceForest.onePinCover' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.twoPinCoverExcept.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} {i j u v : V} (tri : ReedResearch.NoTriangle G)\n  (f : ClosureResearch.SliceForest G A B X K) (hi : i ∈ X) (hj : j ∈ X) (ne : i ≠ j) (hu : u ∈ K i) (hv : v ∈ K j) :\n  ∃ p ex, (∀ k ∈ X, p k ∈ K k) ∧ p i = u ∧ p j = v ∧ ClosureResearch.CoversExcept G X K p ex\n'ClosureResearch.SliceForest.twoPinCoverExcept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5901 declarations with no errors",
+      "export_bytes": 23765589
+    },
+    {
+      "module": "ForestCost",
+      "source_sha256": "3cc5a5b5fc5d10a3edb57665a367d41bcf9c2a62edac3c83e8192cd2954d89a4",
+      "targets": [
+        "ClosureResearch.independentPunctureCost",
+        "ClosureResearch.occupiedBridgeCost",
+        "ClosureResearch.SliceForest.repunctureCost"
+      ],
+      "signatures": "ClosureResearch.independentPunctureCost.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {H : SimpleGraph V}\n  [DecidableRel H.Adj] (U O : Finset V) (sub : O ⊆ U) (ind : ∀ x ∈ O, ∀ y ∈ O, ¬H.Adj x y)\n  (reg : ∀ x ∈ O, ReedR000.dg H U x = 2) : ReedR000.sdeg H U = ReedR000.sdeg H (U \\ O) + 4 * O.card\n'ClosureResearch.independentPunctureCost' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.occupiedBridgeCost.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G H : SimpleGraph V}\n  [DecidableRel G.Adj] [DecidableRel H.Adj] (S : Finset V) (ex : Option (V × V))\n  (edges : ∀ a ∈ S, ∀ b ∈ S, G.Adj a b → H.Adj a b ∨ ex = some (a, b) ∨ ex = some (b, a)) :\n  ReedR000.sdeg G S ≤ ReedR000.sdeg H S + if ex.isSome = true then 2 else 0\n'ClosureResearch.occupiedBridgeCost' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.SliceForest.repunctureCost.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) (p : V → V) (hp : ∀ i ∈ X, p i ∈ K i) {ex : Option (V × V)}\n  (cover : ClosureResearch.CoversExcept G X K p ex) :\n  ReedR000.sdeg G (ClosureResearch.placed A X p) ≤ ReedR000.sdeg G A + if ex.isSome = true then 2 else 0\n'ClosureResearch.SliceForest.repunctureCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6131 declarations with no errors",
+      "export_bytes": 24985554
+    },
+    {
+      "module": "BranchExchange",
+      "source_sha256": "d86da6f423f944bc32b50434b43c381c748b8058886aefc8c09cf7aac54fbeb6",
+      "targets": [
+        "ClosureResearch.SliceForest.unionClosed",
+        "ClosureResearch.branchFourthContact"
+      ],
+      "signatures": "ClosureResearch.SliceForest.unionClosed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X : Finset V} {K : V → Finset V} (f : ClosureResearch.SliceForest G A B X K)\n  (tri : ReedResearch.NoTriangle G) {x y : V} (hx : x ∈ X.biUnion K) (hy : y ∈ A ∪ X) (e : G.Adj x y) : y ∈ X.biUnion K\n'ClosureResearch.SliceForest.unionClosed' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.branchFourthContact.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) {i s j k a b d : V} (ix : i ∈ X) (si : s ∈ K i) (jy : j ∈ Y)\n  (ky : k ∈ Y) (jk : j ≠ k) (aj : a ∈ L j) (bj : b ∈ L j) (dk : d ∈ L k) (ab : a ≠ b) (sa : G.Adj s a) (sb : G.Adj s b)\n  (sd : G.Adj s d) : ∃ w ∈ L j ∪ L k, w ∉ {a, b, d} ∧ G.Adj s w ∧ ReedR000.nbr G (B ∪ Y) s = {a, b, d, w}\n'ClosureResearch.branchFourthContact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6042 declarations with no errors",
+      "export_bytes": 24669144
+    },
+    {
+      "module": "TertiaryOpt",
+      "source_sha256": "593c04f5e74c6b752eec5b062b4d43cad72404b39ff3480da2fd551a4be7dbcd",
+      "targets": [
+        "ClosureResearch.tertiaryExists",
+        "ClosureResearch.Tertiary.symm",
+        "ClosureResearch.tertiaryRepairImpossible"
+      ],
+      "signatures": "ClosureResearch.tertiaryExists.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n  [DecidableRel G.Adj] : ∃ A B, ReedR000.Opt G A B ∧ ClosureResearch.Tertiary G A B\n'ClosureResearch.tertiaryExists' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.Tertiary.symm.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n  {A B : Finset V} (best : ClosureResearch.Tertiary G A B) : ClosureResearch.Tertiary G B A\n'ClosureResearch.Tertiary.symm' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.tertiaryRepairImpossible.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y P Q : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (o : ReedR000.Opt G A B) (best : ClosureResearch.Tertiary G A B) (f : ClosureResearch.ForestAllocation G A B X Y K L)\n  (p q : V → V) (pa : ∀ i ∈ X, p i ∈ K i) (qb : ∀ j ∈ Y, q j ∈ L j) (hp : P = ClosureResearch.placed A X p)\n  (hq : Q = ClosureResearch.placed B Y q) {s b w j : V} (sP : s ∉ P) (sQ : s ∉ Q) (bQ : b ∈ Q)\n  (costP : ReedR000.sdeg G P ≤ ReedR000.sdeg G A) (costQ : ReedR000.sdeg G Q ≤ ReedR000.sdeg G B + 2)\n  (deletion : 2 ≤ ReedR000.dg G Q b) (insertion : ReedR000.dg G (Q.erase b) s ≤ 1) (wLive : w ∈ Q.erase b)\n  (sw : G.Adj s w) (wDegree : 2 ≤ ReedR000.dg G (Q.erase b) w) (jy : j ∈ Y) (wj : w ∈ L j) (bCycle : ∃ k ∈ Y, b ∈ L k) :\n  False\n'ClosureResearch.tertiaryRepairImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6779 declarations with no errors",
+      "export_bytes": 28910230
+    },
+    {
+      "module": "TertiaryReduction",
+      "source_sha256": "32ef5237b02e1973399e2b9de614432cc2502655ad9441a11ee1fa827831ea2c",
+      "targets": [
+        "ClosureResearch.exclusiveOfNoSharedRepeat",
+        "ClosureResearch.fiveColorOfNoSharedRepeats"
+      ],
+      "signatures": "ClosureResearch.exclusiveOfNoSharedRepeat.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (privateHits : ClosureResearch.NoSharedRepeat G X Y K L) :\n  ClosureResearch.ExclusiveContacts G X Y K L\n'ClosureResearch.exclusiveOfNoSharedRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.fiveColorOfNoSharedRepeats.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (left : ClosureResearch.NoSharedRepeat G X Y K L)\n  (right : ClosureResearch.NoSharedRepeat G Y X L K) : ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.fiveColorOfNoSharedRepeats' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 6934 declarations with no errors",
+      "export_bytes": 31298168
+    },
+    {
+      "module": "TriangleFreeSix",
+      "source_sha256": "f49fd83ee4adf10cf760e69052e7deed327ffe6749102cf3724536ab015c7aea",
+      "targets": [
+        "ClosureResearch.tertiaryPrivateContacts",
+        "ClosureResearch.tertiaryNoSharedRepeat",
+        "ClosureResearch.triangleFreeFiveColour",
+        "ClosureResearch.triangleFreeFiveGoal"
+      ],
+      "signatures": "ClosureResearch.tertiaryPrivateContacts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B) (best : ClosureResearch.Tertiary G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) (i : V) :\n  i ∈ X → ∀ s ∈ K i, ∀ j ∈ Y, ∀ k ∈ Y, j ≠ k → 2 ≤ ReedR000.dg G (L j) s → 0 < ReedR000.dg G (L k) s → False\n'ClosureResearch.tertiaryPrivateContacts' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.tertiaryNoSharedRepeat.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B X Y : Finset V} {K L : V → Finset V} (tri : ReedResearch.NoTriangle G)\n  (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) (o : ReedR000.Opt G A B) (best : ClosureResearch.Tertiary G A B)\n  (f : ClosureResearch.ForestAllocation G A B X Y K L) : ClosureResearch.NoSharedRepeat G X Y K L\n'ClosureResearch.tertiaryNoSharedRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.triangleFreeFiveColour.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] (tri : ReedResearch.NoTriangle G) (cap : ∀ (v : V), ReedR000.dg G Finset.univ v ≤ 6) :\n  ReedResearch.ColorableOn G Finset.univ 5\n'ClosureResearch.triangleFreeFiveColour' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.triangleFreeFiveGoal (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W) :\n  ReedResearch.NoTriangle H → (∀ (v : W), ReedResearch.deg H v ≤ 6) → ReedResearch.ColorableOn H Finset.univ 5\n'ClosureResearch.triangleFreeFiveGoal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 7599 declarations with no errors",
+      "export_bytes": 37398085
+    },
+    {
+      "module": "TertiaryClosures",
+      "source_sha256": "a6166632b6c7f208d34cf457d2ff42426a5a652a1b29f1bae62f069ee1c78545",
+      "targets": [
+        "ClosureResearch.tertiaryCompetingExterior",
+        "ClosureResearch.tertiaryCompetitorSaturated",
+        "ClosureResearch.orbitHighInvariant",
+        "ClosureResearch.tertiaryOnOrbit",
+        "ClosureResearch.tertiaryCompetingOnPuncturedSource"
+      ],
+      "signatures": "ClosureResearch.tertiaryCompetingExterior.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B U : Finset V} {h z j : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (best : ClosureResearch.Tertiary G A B) (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (walk : ClosureResearch.OneSideReach G A B U) (source : ReedR000.Tight U A j) (member : z ∈ ReedR000.Cyc U j) :\n  2 ≤ ReedR000.dg G (A \\ ClosureResearch.puncture G A h) z\n'ClosureResearch.tertiaryCompetingExterior' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.tertiaryCompetitorSaturated.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B U : Finset V} {h z j : V} (tri : ReedResearch.NoTriangle G)\n  (cap : ReedR000.dg G Finset.univ z ≤ 6) (t : ReedR000.Tight A B h) (best : ClosureResearch.Tertiary G A B)\n  (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (walk : ClosureResearch.OneSideReach G A B U) (source : ReedR000.Tight U A j) (member : z ∈ ReedR000.Cyc U j) :\n  ReedR000.dg G (A \\ ClosureResearch.puncture G A h) z = 2 ∧\n    ReedR000.dg G A z = 4 ∧\n      ReedR000.dg G Finset.univ z = 6 ∧\n        ReedR000.nbr G Finset.univ z = ReedR000.nbr G A z ∪ ReedR000.nbr G (ReedR000.Cyc U j) z\n'ClosureResearch.tertiaryCompetitorSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.orbitHighInvariant.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {s t : Finset V × Finset V} (walk : Relation.ReflTransGen ReedR000.Rot s t) :\n  ClosureResearch.high G s.1 = ClosureResearch.high G t.1 ∧ ClosureResearch.high G s.2 = ClosureResearch.high G t.2\n'ClosureResearch.orbitHighInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.tertiaryOnOrbit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {s t : Finset V × Finset V} (best : ClosureResearch.Tertiary G s.1 s.2)\n  (walk : Relation.ReflTransGen ReedR000.Rot s t) : ClosureResearch.Tertiary G t.1 t.2\n'ClosureResearch.tertiaryOnOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]\nClosureResearch.tertiaryCompetingOnPuncturedSource.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}\n  [DecidableRel G.Adj] {A B C : Finset V} {h z : V} (tri : ReedResearch.NoTriangle G) (t : ReedR000.Tight A B h)\n  (best : ClosureResearch.Tertiary G A B) (other : ReedR000.Closes (ClosureResearch.puncture G A h) z) (ne : h ≠ z)\n  (hm : h ∈ C) (member : z ∈ C) (regC : ∀ v ∈ C, ReedR000.dg G C v = 2) (comp : ReedR000.IsComp B (C.erase h)) :\n  2 ≤ ReedR000.dg G (A \\ ClosureResearch.puncture G A h) z\n'ClosureResearch.tertiaryCompetingOnPuncturedSource' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker_exit": 0,
+      "nanoda": "Checked 5984 declarations with no errors",
+      "export_bytes": 24418811
+    }
+  ],
+  "triangle_free_goal_match": {
+    "original": "Transition.TriangleFreeFiveGoal",
+    "source_sha256": "cfca53e0beda03b77451db06218f2009caedb1f455e46ad1a655092f0226367b",
+    "accepted_as": "ClosureResearch.triangleFreeFiveGoal",
+    "proposition": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    ReedResearch.NoTriangle G → (∀ v, ReedResearch.deg G v ≤ 6) →\n      ReedResearch.ColorableOn G univ 5"
+  },
+  "bundle": {
+    "file": "forest-proofs.jsonl.gz",
+    "targets": 109,
+    "compressed_sha256": "4b2c6d686ba187ae0777fab3e1a3996d43f6c7adcc2acfa92c99bb897eace89d",
+    "export_sha256": "80c01904463a303ccdc4bc7400dea39587b000b6e73905f1eee11472f23100db",
+    "compressed_bytes": 9876010,
+    "export_bytes": 60023804,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nanoda_binary_sha256": "f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778",
+    "nanoda": "Checked 10474 declarations with no errors"
+  }
+}
